@@ -1,0 +1,71 @@
+const CACHE_NAME = 'aura-v1';
+const ASSETS_TO_CACHE = [
+  './',
+  './index.html',
+  './styles/main.css',
+  './styles/variables.css',
+  './app.js',
+  './manifest.json'
+];
+
+// Install Lifecycle Event
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => {
+        console.log('[ServiceWorker] Pre-caching offline asset shell');
+        return cache.addAll(ASSETS_TO_CACHE);
+      })
+      .then(() => self.skipWaiting())
+  );
+});
+
+// Activate Lifecycle Event
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(cacheNames => {
+      return Promise.all(
+        cacheNames.map(cache => {
+          if (cache !== CACHE_NAME) {
+            console.log('[ServiceWorker] Removing legacy cache:', cache);
+            return caches.delete(cache);
+          }
+        })
+      );
+    }).then(() => self.clients.claim())
+  );
+});
+
+// Intercept Network Requests
+self.addEventListener('fetch', event => {
+  // Only cache GET operations. Do NOT attempt to intercept/cache POST api calls (chat, context, vision).
+  if (event.request.method !== 'GET') return;
+
+  event.respondWith(
+    caches.match(event.request)
+      .then(cachedResponse => {
+        if (cachedResponse) {
+          return cachedResponse; // Return cached shell asset
+        }
+        
+        return fetch(event.request).then(networkResponse => {
+          // Check if response is valid before caching
+          if (!networkResponse || networkResponse.status !== 200 || networkResponse.type !== 'basic') {
+            return networkResponse;
+          }
+          
+          const responseToCache = networkResponse.clone();
+          caches.open(CACHE_NAME).then(cache => {
+            cache.put(event.request, responseToCache);
+          });
+          
+          return networkResponse;
+        }).catch(() => {
+          // Graceful fallback for offline page loading
+          if (event.request.mode === 'navigate') {
+            return caches.match('./index.html');
+          }
+        });
+      })
+  );
+});

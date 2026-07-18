@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aura - GenAI Context-Aware Stadium Routing Assistant for FIFA World Cup 2026">
+  <title>Aura — Ambient Stadium Assistant</title>
+  
+  <!-- Web App Manifest & Mobile Integration -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2563EB">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Aura">
+  
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+  <!-- Screen Reader Announcements Area -->
+  <div id="sr-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Top sticky header bar -->
+  <header class="top-header" role="banner">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true"></div>
+      <h1 class="brand-name">Aura</h1>
+    </div>
+    <div class="status-badge" id="live-indicator">Matchday Live</div>
+  </header>
+
+  <!-- Main view containers -->
+  <main id="app-main-content" role="main">
+
+    <!-- SCREEN 1: Home Dashboard -->
+    <section id="screen-dashboard" class="app-screen active" aria-labelledby="heading-dashboard">
+      <h2 id="heading-dashboard" class="sr-only">Dashboard Home</h2>
+      
+      <!-- Live Match Timeline Info -->
+      <div class="live-match-banner" id="dashboard-match-card">
+        <div class="match-info-row">
+          <span id="match-teams">Argentina vs Spain</span>
+          <span class="status-badge" style="background-color:rgba(37,99,235,0.1); color:var(--color-primary); border-color:var(--color-primary);">Kickoff 18:00</span>
+        </div>
+        <div class="match-venue" id="match-stadium-desc">MetLife Stadium • East Rutherford, NJ</div>
+      </div>
+
+      <!-- Real-Time Alerts Drawer -->
+      <div class="alerts-container" id="dashboard-alerts" role="region" aria-label="Important Alerts">
+        <!-- Live operational alerts injected dynamically here -->
+      </div>
+
+      <!-- General Dashboard Panels Grid -->
+      <div class="dashboard-grid">
+        <!-- Weather Card -->
+        <article class="dashboard-card" id="card-weather">
+          <div class="card-header-with-icon">
+            <span aria-hidden="true">☀️</span>
+            <h3>Weather Status</h3>
+          </div>
+          <p class="card-text" id="weather-text">Sunny, 28°C. Drink plenty of water today.</p>
+        </article>
+
+        <!-- Crowd Congestion Summary Card -->
+        <article class="dashboard-card" id="card-crowd">
+          <div class="card-header-with-icon">
+            <span aria-hidden="true">👥</span>
+            <h3>Gate Traffic</h3>
+          </div>
+          <p class="card-text" id="crowd-text">Gate B and C are highly congested. Access via Gate D (Bud Light) is clear and accessible.</p>
+        </article>
+
+        <!-- Transit Delay Alerts -->
+        <article class="dashboard-card" id="card-transit">
+          <div class="card-header-with-icon">
+            <span aria-hidden="true">🚆</span>
+            <h3>Transit Updates</h3>
+          </div>
+          <p class="card-text" id="transit-text">NJ Transit trains running normally from Meadowlands Station (15-min wait).</p>
+        </article>
+
+        <!-- Dynamic AI recommendation panel -->
+        <article class="dashboard-card" id="card-recommendation" style="grid-column: 1 / -1; border-left: 5px solid var(--color-secondary);">
+          <div class="card-header-with-icon">
+            <span aria-hidden="true">💡</span>
+            <h3>Aura Ambient Prompt</h3>
+          </div>
+          <p class="card-text" id="recommendation-text" style="font-weight:600; color:var(--text-primary);">"Gates open in 10 minutes. Head to Gate D to bypass line congestion."</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: Route & Gate Navigator -->
+    <section id="screen-navigation" class="app-screen" aria-labelledby="heading-navigation">
+      <h2 id="heading-navigation" class="sr-only">Route Navigator</h2>
+      
+      <div class="settings-section">
+        <h3 style="margin-bottom:12px;">Route Plan</h3>
+        <form id="navigation-form" onsubmit="event.preventDefault();">
+          <div class="form-group">
+            <label class="form-label" for="nav-origin">Current Location</label>
+            <select class="form-select" id="nav-origin">
+              <option value="Current Location">GPS (Current Location)</option>
+              <option value="Section 114">Section 114</option>
+              <option value="Meadowlands Station">Meadowlands Transit Station</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="nav-destination">Go To</label>
+            <select class="form-select" id="nav-destination">
+              <option value="Restroom">Nearest restroom (Low wait times)</option>
+              <option value="Gate D">Gate D (Clear Exit)</option>
+              <option value="First Aid Station 110">First Aid Station 110</option>
+              <option value="Burger Grill Section 118">Concession: Burger Grill 118</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-large" type="button" id="btn-get-directions" aria-label="Calculate directions">
+            Get Context-Optimized Route
+          </button>
+        </form>
+      </div>
+
+      <!-- SVG custom indoor stadium queue / gate visualizer -->
+      <div class="map-canvas-container" role="img" aria-label="Stadium map diagram displaying gates and facilities with colored congestion nodes.">
+        <svg class="map-placeholder-svg" id="stadium-svg" viewBox="0 0 400 280">
+          <rect width="100%" height="100%" fill="#F1F5F9" />
+          
+          <!-- Outer Stadium Ring -->
+          <circle cx="200" cy="140" r="110" fill="none" stroke="#CBD5E1" stroke-width="25" />
+          <circle cx="200" cy="140" r="110" fill="none" stroke="#FFFFFF" stroke-dasharray="8 8" stroke-width="23" />
+          
+          <!-- Inner pitch outline -->
+          <rect x="140" y="95" width="120" height="90" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2" />
+          <line x1="200" y1="95" x2="200" y2="185" stroke="#94A3B8" stroke-width="2" />
+          <circle cx="200" cy="140" r="20" fill="none" stroke="#94A3B8" stroke-width="2" />
+
+          <!-- Gate Nodes (Colored for congestion status) -->
+          <!-- Gate A: Normal (Green) -->
+          <circle id="node-gate-a" cx="200" cy="20" r="8" fill="var(--color-secondary)" />
+          <text x="200" y="15" font-size="10" font-weight="700" text-anchor="middle" fill="var(--text-primary)">Gate A</text>
+          
+          <!-- Gate B: Congested (Orange) -->
+          <circle id="node-gate-b" cx="320" cy="140" r="8" fill="var(--color-warning)" />
+          <text x="342" y="143" font-size="10" font-weight="700" text-anchor="middle" fill="var(--text-primary)">Gate B</text>
+
+          <!-- Gate C: Congested (Red) -->
+          <circle id="node-gate-c" cx="200" cy="260" r="8" fill="var(--color-danger)" />
+          <text x="200" y="275" font-size="10" font-weight="700" text-anchor="middle" fill="var(--text-primary)">Gate C</text>
+
+          <!-- Gate D: Clear (Green) -->
+          <circle id="node-gate-d" cx="80" cy="140" r="8" fill="var(--color-secondary)" />
+          <text x="58" y="143" font-size="10" font-weight="700" text-anchor="middle" fill="var(--text-primary)">Gate D</text>
+          
+          <!-- Dynamic route overlay path lines -->
+          <path id="svg-route-path" d="" fill="none" stroke="var(--color-primary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />
+        </svg>
+      </div>
+
+      <!-- Navigation Step Directions -->
+      <div id="route-steps-container" style="display:none;" role="region" aria-label="Route Steps">
+        <h4 style="font-weight:700;">Directions:</h4>
+        <ul class="route-steps-list" id="route-steps-list">
+          <!-- Populated dynamically -->
+        </ul>
+        <button class="btn btn-secondary btn-large" style="margin-top:12px;" id="btn-read-steps" aria-label="Read route steps out loud">
+          🔊 Read Aloud
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Sign/Signage Camera Translation -->
+    <section id="screen-camera" class="app-screen" aria-labelledby="heading-camera">
+      <h2 id="heading-camera" class="sr-only">Sign Translator</h2>
+      
+      <div class="settings-section">
+        <h3 style="margin-bottom:12px;">Sign Translation Camera</h3>
+        <p class="card-text" style="margin-bottom:16px;">
+          Take a photo of any stadium sign, menu board, or facility notice to read description and auto-translate to your language.
+        </p>
+
+        <div class="camera-preview-box">
+          <video id="camera-feed" autoplay playsinline aria-hidden="true" style="display:none;"></video>
+          <img id="camera-still" alt="Captured photo preview" style="display:none;" />
+          
+          <div class="camera-placeholder" id="camera-ready-prompt">
+            <span>📷 Camera Closed</span>
+          </div>
+
+          <div class="camera-overlay">
+            <div class="camera-corner top-left"></div>
+            <div class="camera-corner top-right"></div>
+            <div class="camera-corner bottom-left"></div>
+            <div class="camera-corner bottom-right"></div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-primary" style="flex:1;" id="btn-camera-toggle" aria-label="Open or Close Camera">
+            Start Camera
+          </button>
+          <button class="btn btn-secondary" id="btn-camera-capture" disabled aria-label="Capture photo">
+            Capture
+          </button>
+        </div>
+        
+        <!-- File Picker Fallback for local testing or sandbox environment -->
+        <div style="margin-top: 16px; border-top: 1px solid var(--color-border); padding-top: 16px;">
+          <label class="form-label" for="camera-file-upload">Or select a mock sign file:</label>
+          <input type="file" id="camera-file-upload" accept="image/*" class="form-input" style="padding-top:10px;" />
+        </div>
+      </div>
+
+      <!-- Vision Analysis Result Drawer -->
+      <div class="settings-section" id="vision-result-panel" style="display:none;" role="region" aria-label="Vision Analysis Results">
+        <h4 style="font-weight:700; margin-bottom:8px;" id="vision-result-title">Analysis Result</h4>
+        
+        <p style="margin-bottom:12px;">
+          <strong>Detected:</strong> <span id="vision-detected-type">unknown</span>
+        </p>
+        
+        <div style="background-color:var(--bg-primary); padding:12px; border-radius:var(--radius-sm); border:1px solid var(--color-border); margin-bottom:12px;">
+          <p style="font-weight:700; font-size:0.9rem; color:var(--text-secondary); text-transform:uppercase;">Translation:</p>
+          <p id="vision-translated-text" style="font-size:1.1rem; font-weight:700;"></p>
+        </div>
+
+        <p class="card-text" id="vision-description" style="margin-bottom:12px;"></p>
+        
+        <div id="vision-navigation-box" style="display:none;">
+          <h5 style="font-weight:700; margin-bottom:4px;">Directions Recommendation:</h5>
+          <p class="card-text" id="vision-nav-instructions"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: Voice/Text AI Assistant -->
+    <section id="screen-chat" class="app-screen" aria-labelledby="heading-chat">
+      <h2 id="heading-chat" class="sr-only">Aura AI Assistant</h2>
+
+      <div class="chat-container">
+        <!-- Message box -->
+        <div class="chat-history" id="chat-history" role="log" aria-live="polite">
+          <div class="chat-bubble assistant">
+            Hi, I'm Aura. I understand your match ticket and location context. Ask me anything about restroom wait times, exit routes, rules, or accessible amenities.
+          </div>
+        </div>
+
+        <!-- Suggestion Shortcuts chips -->
+        <div class="suggestions-row" id="chat-suggestions" role="navigation" aria-label="Quick questions">
+          <button class="suggestion-chip" type="button">Find restroom</button>
+          <button class="suggestion-chip" type="button">Exit safely</button>
+          <button class="suggestion-chip" type="button">Stadium rules</button>
+          <button class="suggestion-chip" type="button">Food wait times</button>
+        </div>
+
+        <!-- Inputs footer -->
+        <div class="chat-input-bar">
+          <!-- Voice Button (STT) -->
+          <button class="chat-action-btn" id="btn-chat-voice" aria-label="Speech to text voice input">
+            🎤
+          </button>
+          
+          <input type="text" class="chat-input" id="chat-text-input" placeholder="Type or ask Aura..." aria-label="Message text entry" />
+          
+          <!-- Send button -->
+          <button class="chat-action-btn send" id="btn-chat-send" aria-label="Send message">
+            ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: Accessibility Settings & Profile -->
+    <section id="screen-profile" class="app-screen" aria-labelledby="heading-profile">
+      <h2 id="heading-profile" class="sr-only">Settings and Preferences</h2>
+      
+      <!-- User Profile Summary -->
+      <div class="settings-section">
+        <h3 style="margin-bottom:12px;">Match Session Ticket</h3>
+        <p><strong>Holder:</strong> World Cup Fan</p>
+        <p><strong>Section:</strong> 114, Row 12, Seat 4</p>
+        <p><strong>Gate Assigned:</strong> Gate D</p>
+      </div>
+
+      <!-- Accessibility Settings panel -->
+      <div class="settings-section">
+        <h3 style="margin-bottom:12px;">Accessibility Controls</h3>
+        
+        <!-- Font Size Multiplier Slider -->
+        <div class="settings-row">
+          <div class="settings-label-group">
+            <label class="settings-title" for="settings-font-size">Adjust Text Size</label>
+            <span class="settings-desc">Increase font visibility scaling</span>
+          </div>
+          <select id="settings-font-size" class="form-select" style="width:120px;">
+            <option value="1.0">Standard</option>
+            <option value="1.2">Large (120%)</option>
+            <option value="1.4">Extra Large (140%)</option>
+          </select>
+        </div>
+
+        <!-- High Contrast Mode Toggle -->
+        <div class="settings-row">
+          <div class="settings-label-group">
+            <span class="settings-title">High Contrast Mode</span>
+            <span class="settings-desc">Increase contrast ratio (WCAG AA)</span>
+          </div>
+          <button class="btn btn-secondary" id="btn-toggle-contrast" role="switch" aria-checked="false" aria-label="Toggle High Contrast Mode">
+            Off
+          </button>
+        </div>
+
+        <!-- Dyslexia Font style Toggle -->
+        <div class="settings-row">
+          <div class="settings-label-group">
+            <span class="settings-title">Dyslexia-Friendly Text</span>
+            <span class="settings-desc">Use weighted shapes for readability</span>
+          </div>
+          <button class="btn btn-secondary" id="btn-toggle-dyslexia" role="switch" aria-checked="false" aria-label="Toggle Dyslexia Font">
+            Off
+          </button>
+        </div>
+
+        <!-- Reduced Motion Mode Toggle -->
+        <div class="settings-row">
+          <div class="settings-label-group">
+            <span class="settings-title">Reduced Motion Mode</span>
+            <span class="settings-desc">Disable sliding overlays and alerts</span>
+          </div>
+          <button class="btn btn-secondary" id="btn-toggle-motion" role="switch" aria-checked="false" aria-label="Toggle Reduced Motion">
+            Off
+          </button>
+        </div>
+
+        <!-- Simple Language Mode Toggle -->
+        <div class="settings-row">
+          <div class="settings-label-group">
+            <span class="settings-title">Simple Language Mode</span>
+            <span class="settings-desc">Instruct AI to use clear, direct summaries</span>
+          </div>
+          <button class="btn btn-secondary" id="btn-toggle-simple-lang" role="switch" aria-checked="false" aria-label="Toggle Simple Language Mode">
+            Off
+          </button>
+        </div>
+
+        <!-- Wheelchair / Assistive Routing Toggle -->
+        <div class="settings-row">
+          <div class="settings-label-group">
+            <span class="settings-title">Step-Free Routing</span>
+            <span class="settings-desc">Avoid steps, elevators outages and seek ramps</span>
+          </div>
+          <button class="btn btn-secondary" id="btn-toggle-wheelchair" role="switch" aria-checked="false" aria-label="Toggle Step-free Routing">
+            Off
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Navigation bar sticky to bottom -->
+  <nav class="bottom-nav" role="navigation" aria-label="Primary Navigation">
+    <button class="nav-button active" data-target="screen-dashboard" aria-label="Home Dashboard">
+      <span class="nav-icon" aria-hidden="true">🏠</span>
+      <span>Dashboard</span>
+    </button>
+    <button class="nav-button" data-target="screen-navigation" aria-label="Route Navigator">
+      <span class="nav-icon" aria-hidden="true">🗺️</span>
+      <span>Navigate</span>
+    </button>
+    <button class="nav-button" data-target="screen-camera" aria-label="Sign Translator Camera">
+      <span class="nav-icon" aria-hidden="true">📷</span>
+      <span>Camera</span>
+    </button>
+    <button class="nav-button" data-target="screen-chat" aria-label="Voice and Chat Assistant">
+      <span class="nav-icon" aria-hidden="true">💬</span>
+      <span>Aura AI</span>
+    </button>
+    <button class="nav-button" data-target="screen-profile" aria-label="Profile Settings">
+      <span class="nav-icon" aria-hidden="true">⚙️</span>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <!-- PWA Core scripts -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>

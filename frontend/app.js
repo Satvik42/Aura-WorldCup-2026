@@ -130,6 +130,7 @@ async function syncUserContext() {
         deviceLanguage: navigator.language || 'en',
         languageContext: {
           preferredLanguage: localizationService.currentLanguage,
+          interactionLanguage: interactionLanguage,
           autoDetectBlocked: localizationService.autoDetectBlocked
         }
       })
@@ -730,6 +731,8 @@ function applyAIAdjustments(adjustments) {
 
 // Multilingual and language detection helpers
 let pendingLanguageSwitch = null;
+const promptedLanguages = new Set(); // Session-scoped: tracks languages we've already asked about
+let interactionLanguage = 'en'; // The language the user is currently interacting in (for AI responses)
 
 function initMultilingualSupport() {
   const modal = document.getElementById('language-confirm-modal');
@@ -741,26 +744,37 @@ function initMultilingualSupport() {
   if (btnSwitch) {
     btnSwitch.addEventListener('click', async () => {
       if (pendingLanguageSwitch) {
+        promptedLanguages.add(pendingLanguageSwitch);
         await localizationService.setLanguage(pendingLanguageSwitch);
         syncUserContext();
       }
       modal.style.display = 'none';
+      pendingLanguageSwitch = null;
     });
   }
 
   if (btnCancel) {
     btnCancel.addEventListener('click', () => {
+      // "Not now" — remember we already asked about this language for this session
+      if (pendingLanguageSwitch) {
+        promptedLanguages.add(pendingLanguageSwitch);
+      }
       modal.style.display = 'none';
+      pendingLanguageSwitch = null;
     });
   }
 
   if (btnAlways) {
     btnAlways.addEventListener('click', async () => {
       if (pendingLanguageSwitch) {
+        promptedLanguages.add(pendingLanguageSwitch);
         await localizationService.setLanguage(pendingLanguageSwitch);
+        // Persist so it loads automatically next session
+        localStorage.setItem('preferredLanguage', pendingLanguageSwitch);
         syncUserContext();
       }
       modal.style.display = 'none';
+      pendingLanguageSwitch = null;
     });
   }
 
@@ -768,6 +782,7 @@ function initMultilingualSupport() {
     btnNever.addEventListener('click', () => {
       localizationService.blockAutoDetect();
       modal.style.display = 'none';
+      pendingLanguageSwitch = null;
     });
   }
 
@@ -781,9 +796,21 @@ function initMultilingualSupport() {
 function handleLanguageDetection(detection) {
   const { detectedLanguage, languageConfidence, languageName } = detection;
 
+  // Always track the user's current interaction language
+  if (detectedLanguage && languageConfidence > 0.70) {
+    interactionLanguage = detectedLanguage;
+  }
+
+  // Don't show the modal if auto-detect is blocked
   if (localizationService.autoDetectBlocked) return;
+
+  // Don't show if detected language matches the current UI language
   if (detectedLanguage === localizationService.currentLanguage) return;
 
+  // Only ask ONCE per language per session
+  if (promptedLanguages.has(detectedLanguage)) return;
+
+  // Only ask if confidence is high
   if (languageConfidence > 0.90) {
     showLanguageSwitchConfirmation(detectedLanguage, languageName);
   }
@@ -795,7 +822,7 @@ function showLanguageSwitchConfirmation(langCode, langName) {
   const descEl = document.getElementById('lang-modal-desc');
 
   if (modal && descEl) {
-    descEl.textContent = `We detected that you're speaking ${langName}. Would you like Aura to switch to ${langName}?`;
+    descEl.textContent = `We've detected that you prefer ${langName}. Would you like Aura to switch the interface to ${langName}?`;
     modal.style.display = 'flex';
   }
 }
@@ -823,3 +850,4 @@ function getSpeechLangCode(lang) {
   };
   return speechMapping[lang] || 'en-US';
 }
+

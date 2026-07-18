@@ -159,20 +159,28 @@ class GeminiService {
     let alerts = [];
     let stressDetected = false;
 
+    const isSpanish = isAzteca || 
+                     inputLower.includes('baño') || 
+                     inputLower.includes('bano') || 
+                     inputLower.includes('salida') || 
+                     inputLower.includes('hola') || 
+                     inputLower.includes('donde') ||
+                     inputLower.includes('esta');
+
     // Detect stress
     if (inputLower.includes('lost') || inputLower.includes('emergency') || inputLower.includes('hurt') || inputLower.includes('panic') || inputLower.includes('crowded')) {
       stressDetected = true;
       alerts.push("Stay calm. Security stewards and medical staff are distributed at every section.");
     }
 
-    if (inputLower.includes('restroom') || inputLower.includes('toilet') || inputLower.includes('wc') || inputLower.includes('baño')) {
+    if (inputLower.includes('restroom') || inputLower.includes('toilet') || inputLower.includes('wc') || inputLower.includes('baño') || inputLower.includes('bano')) {
       destination = isWheelchair ? "Accessible Restroom Section 124" : "Restroom Section 124";
-      text = isAzteca 
-        ? "El baño más cercano con poca fila es el de la Sección B. Tiene un tiempo de espera aproximado de 5 minutos."
+      text = isSpanish 
+        ? "El baño más cercano con poca fila es el de la Sección 124. Tiene un tiempo de espera aproximado de 3 minutos."
         : `The nearest restrooms are at Section 102 and Section 124. We recommend Section 124 as it has a lower wait time (3 mins) compared to Section 102 (12 mins).`;
       
-      tts = isAzteca
-        ? "Sanitarios Sección B están a 50 metros. Tiempo de espera de 5 minutos."
+      tts = isSpanish
+        ? "Sanitarios Sección 124. Tiempo de espera de 3 minutos."
         : "Head to Restroom Section 124. The wait time is approximately 3 minutes.";
         
       steps = isWheelchair
@@ -187,11 +195,11 @@ class GeminiService {
           ];
     } else if (inputLower.includes('exit') || inputLower.includes('leave') || inputLower.includes('salida')) {
       destination = isWheelchair ? "Gate D (Accessible Exit)" : "Gate D (Bud Light Gate)";
-      text = isAzteca
-        ? "Para una salida segura y rápida, diríjase al Acceso 4 (Sur). Está despejado."
+      text = isSpanish
+        ? "Para una salida segura y rápida, diríjase a la Puerta D. Las puertas B y C están congestionadas."
         : "We recommend exiting through Gate D. Gate B and C are currently heavily congested due to outbound foot traffic.";
-      tts = isAzteca
-        ? "Diríjase al Acceso 4 Sur para salir."
+      tts = isSpanish
+        ? "Diríjase a la Puerta D para salir."
         : "Exit via Gate D. Gates B and C are congested.";
       steps = [
         "Follow the green exit indicators towards the main concourse.",
@@ -199,10 +207,12 @@ class GeminiService {
       ];
     } else if (inputLower.includes('food') || inputLower.includes('eat') || inputLower.includes('taco') || inputLower.includes('burger')) {
       destination = "Concession Area";
-      text = isAzteca 
-        ? "Le recomendamos Antojitos Mexicanos en la Sección 12, con un tiempo de espera de 8 minutos."
+      text = isSpanish 
+        ? "Le recomendamos Burger Grill en la Sección 118, con un tiempo de espera de 4 minutos."
         : "You can find Taco Stand Section 105 (10-minute wait) or Burger Grill Section 118 (4-minute wait). We suggest Burger Grill Section 118 for faster service.";
-      tts = "Burger Grill Section 118 has a four minute wait time.";
+      tts = isSpanish
+        ? "Burger Grill Sección 118 tiene 4 minutos de espera."
+        : "Burger Grill Section 118 has a four minute wait time.";
       steps = [
         "Head straight towards Section 118.",
         "The food counter is opposite the stadium merchandise store."
@@ -214,9 +224,9 @@ class GeminiService {
       tts,
       stressDetected,
       languageDetection: {
-        detectedLanguage: isAzteca || inputLower.includes('baño') || inputLower.includes('salida') ? "es" : "en",
+        detectedLanguage: isSpanish ? "es" : "en",
         languageConfidence: 0.98,
-        languageName: isAzteca || inputLower.includes('baño') || inputLower.includes('salida') ? "Spanish" : "English"
+        languageName: isSpanish ? "Spanish" : "English"
       },
       alerts,
       routingRecommendation: {

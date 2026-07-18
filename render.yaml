@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: aura-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node index.js
+    rootDir: backend
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8080
+      - key: GEMINI_API_KEY
+        sync: true
+      - key: MAPS_API_KEY
+        sync: true
+      - key: FIREBASE_PROJECT_ID
+        sync: true
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: true
+      - key: FIREBASE_PRIVATE_KEY
+        sync: true

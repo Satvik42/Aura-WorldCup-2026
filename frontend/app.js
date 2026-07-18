@@ -3,6 +3,10 @@
  * Core Frontend Application Script (ES6 Module)
  */
 
+// Configure API base URL for Render service (e.g. 'https://aura-backend.onrender.com').
+// Leave as empty string to default to relative paths when served statically by the backend.
+const API_BASE_URL = '';
+
 // Global State
 let userContext = null;
 let speechConfig = {
@@ -108,7 +112,7 @@ function initLocation() {
    ========================================================================== */
 async function syncUserContext() {
   try {
-    const response = await fetch('/api/context', {
+    const response = await fetch(`${API_BASE_URL}/api/context`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -291,7 +295,7 @@ function initChat() {
     const loadingBubble = appendChatBubble("Let me assess stadium telemetry...", 'assistant');
 
     try {
-      const response = await fetch('/api/chat', {
+      const response = await fetch(`${API_BASE_URL}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -365,7 +369,7 @@ function initDirections() {
     announceToScreenReader(`Calculating optimal path from ${origin} to ${dest}`);
 
     try {
-      const response = await fetch('/api/navigation', {
+      const response = await fetch(`${API_BASE_URL}/api/navigation`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -585,7 +589,7 @@ async function processVisionImage(base64Image) {
   announceToScreenReader("Sending sign image to Gemini Vision engine.");
 
   try {
-    const response = await fetch('/api/vision', {
+    const response = await fetch(`${API_BASE_URL}/api/vision`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

@@ -31,7 +31,15 @@ const chatResponseSchema = {
     text: { type: "STRING", description: "The written response text displayed to the user." },
     tts: { type: "STRING", description: "A highly concise, clear audio alternative text optimized for text-to-speech." },
     stressDetected: { type: "BOOLEAN", description: "Set to true if user message exhibits stress, panic, or confusion." },
-    detectedLanguage: { type: "STRING", description: "ISO 639-1 code of the user's language or dialect." },
+    languageDetection: {
+      type: "OBJECT",
+      properties: {
+        detectedLanguage: { type: "STRING", description: "ISO 639-1 code of the user's input language (e.g. 'es', 'fr', 'en')." },
+        languageConfidence: { type: "NUMBER", description: "Confidence score between 0.0 and 1.0." },
+        languageName: { type: "STRING", description: "Full name of the language (e.g. 'Spanish', 'French', 'English')." }
+      },
+      required: ["detectedLanguage", "languageConfidence", "languageName"]
+    },
     alerts: {
       type: "ARRAY",
       items: { type: "STRING" },
@@ -60,7 +68,7 @@ const chatResponseSchema = {
       required: ["fontSizeMultiplier", "highContrast", "simpleLanguage"]
     }
   },
-  required: ["text", "tts", "stressDetected", "detectedLanguage", "alerts", "routingRecommendation", "uiAdjustments"]
+  required: ["text", "tts", "stressDetected", "languageDetection", "alerts", "routingRecommendation", "uiAdjustments"]
 };
 
 // Schema for Vision Response
@@ -205,7 +213,11 @@ class GeminiService {
       text,
       tts,
       stressDetected,
-      detectedLanguage: isAzteca || inputLower.includes('baño') ? "es" : "en",
+      languageDetection: {
+        detectedLanguage: isAzteca || inputLower.includes('baño') || inputLower.includes('salida') ? "es" : "en",
+        languageConfidence: 0.98,
+        languageName: isAzteca || inputLower.includes('baño') || inputLower.includes('salida') ? "Spanish" : "English"
+      },
       alerts,
       routingRecommendation: {
         origin: context?.location?.name || "Current Section",

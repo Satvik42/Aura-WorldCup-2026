@@ -1,0 +1,69 @@
+{
+  "brand": {
+    "name": "Aura"
+  },
+  "nav": {
+    "dashboard": "Übersicht",
+    "navigate": "Navigieren",
+    "camera": "Kamera",
+    "chat": "Aura AI",
+    "settings": "Einstellungen"
+  },
+  "dashboard": {
+    "match_timeline": "Spielzeitplan",
+    "crowd_density": "Besucherdichte",
+    "gate_assigned": "Zugewiesenes Tor",
+    "route_rec": "Routenempfehlung",
+    "facilities": "Einrichtungen in der Nähe",
+    "weather": "Wetter & Warnungen"
+  },
+  "navigate": {
+    "route_plan": "Routenplanung",
+    "current_location": "GPS (Aktueller Standort)",
+    "go_to": "Gehe Zu",
+    "get_route": "Optimierte Route berechnen"
+  },
+  "camera": {
+    "title": "Schilder-Übersetzer",
+    "subtitle": "Scannen Sie Schilder, um sie zu übersetzen",
+    "take_photo": "Foto aufnehmen",
+    "select_gallery": "Aus Galerie wählen",
+    "result": "Testergebnis",
+    "detected": "Erkannt",
+    "translation": "Übersetzung"
+  },
+  "chat": {
+    "placeholder": "Schreibe oder frage Aura...",
+    "suggest_restroom": "Toilette finden",
+    "suggest_exit": "Sicher verlassen",
+    "suggest_rules": "Stadionregeln",
+    "suggest_food": "Essen-Wartezeiten",
+    "welcome": "Hallo, ich bin Aura. Ich kenne dein Ticket und deinen Standort. Frage mich nach Toiletten, Ausgängen, Regeln oder Barrierefreiheit."
+  },
+  "settings": {
+    "ticket": "Eintrittskarte",
+    "holder": "Inhaber",
+    "section": "Sektion",
+    "gate": "Zugewiesenes Tor",
+    "accessibility_title": "Barrierefreiheit",
+    "text_size": "Textgröße anpassen",
+    "contrast": "Kontrastmodus",
+    "dyslexia": "Legasthenie-Schrift",
+    "motion": "Reduzierte Bewegung",
+    "simple": "Einfache Sprache",
+    "step_free": "Stufenlose Route",
+    "options": {
+      "standard": "Standard",
+      "large": "Groß (120%)",
+      "xlarge": "Sehr Groß (140%)"
+    }
+  },
+  "lang_modal": {
+    "title": "Sprache erkannt",
+    "desc": "Wir haben Deutsch erkannt. Möchtest du, dass Aura auf Deutsch umstellt?",
+    "switch": "Umstellen",
+    "cancel": "Jetzt nicht",
+    "always": "Immer merken",
+    "never": "Nie wieder fragen"
+  }
+}

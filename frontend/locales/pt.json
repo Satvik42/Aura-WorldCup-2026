@@ -1,0 +1,69 @@
+{
+  "brand": {
+    "name": "Aura"
+  },
+  "nav": {
+    "dashboard": "Painel",
+    "navigate": "Navegar",
+    "camera": "Câmera",
+    "chat": "Aura AI",
+    "settings": "Configurações"
+  },
+  "dashboard": {
+    "match_timeline": "Cronograma do Jogo",
+    "crowd_density": "Densidade do Público",
+    "gate_assigned": "Portão Atribuído",
+    "route_rec": "Recomendação de Rota",
+    "facilities": "Instalações Próximas",
+    "weather": "Clima e Alertas"
+  },
+  "navigate": {
+    "route_plan": "Plano de Rota",
+    "current_location": "GPS (Localização Atual)",
+    "go_to": "Ir Para",
+    "get_route": "Obter Rota Otimizada"
+  },
+  "camera": {
+    "title": "Tradutor de Placas",
+    "subtitle": "Escaneie as placas do estádio para traduzir e navegar",
+    "take_photo": "Tirar Foto",
+    "select_gallery": "Selecionar da galeria",
+    "result": "Resultado da Análise",
+    "detected": "Detectado",
+    "translation": "Tradução"
+  },
+  "chat": {
+    "placeholder": "Digite ou pergunte à Aura...",
+    "suggest_restroom": "Achar banheiro",
+    "suggest_exit": "Sair com segurança",
+    "suggest_rules": "Regras do estádio",
+    "suggest_food": "Espera de comida",
+    "welcome": "Olá, sou a Aura. Conheço o seu ingresso e localização. Pergunte-me sobre banheiros, saídas de emergência, regras ou acessibilidade."
+  },
+  "settings": {
+    "ticket": "Ingresso do Jogo",
+    "holder": "Portador",
+    "section": "Seção",
+    "gate": "Portão Atribuído",
+    "accessibility_title": "Controles de Acessibilidade",
+    "text_size": "Ajustar Tamanho do Texto",
+    "contrast": "Modo de Alto Contraste",
+    "dyslexia": "Texto para Dislexia",
+    "motion": "Movimento Reduzido",
+    "simple": "Linguagem Simples",
+    "step_free": "Rotas sem Degraus",
+    "options": {
+      "standard": "Padrão",
+      "large": "Grande (120%)",
+      "xlarge": "Muito Grande (140%)"
+    }
+  },
+  "lang_modal": {
+    "title": "Idioma Detectado",
+    "desc": "Detectamos o idioma português. Gostaria de mudar a interface para português?",
+    "switch": "Mudar",
+    "cancel": "Agora não",
+    "always": "Lembrar sempre",
+    "never": "Não perguntar novamente"
+  }
+}

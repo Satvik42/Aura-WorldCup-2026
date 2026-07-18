@@ -3,6 +3,8 @@
  * Core Frontend Application Script (ES6 Module)
  */
 
+import { localizationService } from './services/localizationService.js';
+
 // Configure API base URL for Render service (e.g. 'https://aura-backend.onrender.com').
 // Leave as empty string to default to relative paths when served statically by the backend.
 const API_BASE_URL = 'https://aura-backend-hkzp.onrender.com';
@@ -30,7 +32,8 @@ let userLocation = {
   longitude: -74.0743
 };
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  await localizationService.init();
   initPWA();
   initNavigation();
   initLocation();
@@ -38,6 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initChat();
   initDirections();
   initCamera();
+  initMultilingualSupport();
   
   // Perform initial context fetch
   syncUserContext();
@@ -123,7 +127,11 @@ async function syncUserContext() {
           wheelchairRequired: DEFAULT_PREFERENCES.wheelchairRequired
         },
         preferences: DEFAULT_PREFERENCES,
-        deviceLanguage: navigator.language || 'en'
+        deviceLanguage: navigator.language || 'en',
+        languageContext: {
+          preferredLanguage: localizationService.currentLanguage,
+          autoDetectBlocked: localizationService.autoDetectBlocked
+        }
       })
     });
 
@@ -309,6 +317,11 @@ function initChat() {
       if (!response.ok) throw new Error("API failed");
 
       const data = await response.json();
+      
+      // Check for language auto-detection recommendations from backend
+      if (data.languageDetection) {
+        handleLanguageDetection(data.languageDetection);
+      }
       
       // Replace loading bubble text
       loadingBubble.textContent = data.text;
@@ -682,7 +695,7 @@ function speakAudio(text) {
     speechConfig.synth.cancel();
     
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = userContext?.deviceLanguage || 'en-US';
+    utterance.lang = getSpeechLangCode(localizationService.currentLanguage);
     speechConfig.synth.speak(utterance);
   }
 }
@@ -713,4 +726,100 @@ function applyAIAdjustments(adjustments) {
       }
     }
   }
+}
+
+// Multilingual and language detection helpers
+let pendingLanguageSwitch = null;
+
+function initMultilingualSupport() {
+  const modal = document.getElementById('language-confirm-modal');
+  const btnSwitch = document.getElementById('btn-lang-switch');
+  const btnCancel = document.getElementById('btn-lang-cancel');
+  const btnAlways = document.getElementById('btn-lang-always');
+  const btnNever = document.getElementById('btn-lang-never');
+
+  if (btnSwitch) {
+    btnSwitch.addEventListener('click', async () => {
+      if (pendingLanguageSwitch) {
+        await localizationService.setLanguage(pendingLanguageSwitch);
+        syncUserContext();
+      }
+      modal.style.display = 'none';
+    });
+  }
+
+  if (btnCancel) {
+    btnCancel.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+  }
+
+  if (btnAlways) {
+    btnAlways.addEventListener('click', async () => {
+      if (pendingLanguageSwitch) {
+        await localizationService.setLanguage(pendingLanguageSwitch);
+        syncUserContext();
+      }
+      modal.style.display = 'none';
+    });
+  }
+
+  if (btnNever) {
+    btnNever.addEventListener('click', () => {
+      localizationService.blockAutoDetect();
+      modal.style.display = 'none';
+    });
+  }
+
+  // Hook custom event to dynamic updates
+  document.addEventListener('languageChanged', (e) => {
+    const newLang = e.detail.language;
+    updateSpeechLanguages(newLang);
+  });
+}
+
+function handleLanguageDetection(detection) {
+  const { detectedLanguage, languageConfidence, languageName } = detection;
+
+  if (localizationService.autoDetectBlocked) return;
+  if (detectedLanguage === localizationService.currentLanguage) return;
+
+  if (languageConfidence > 0.90) {
+    showLanguageSwitchConfirmation(detectedLanguage, languageName);
+  }
+}
+
+function showLanguageSwitchConfirmation(langCode, langName) {
+  pendingLanguageSwitch = langCode;
+  const modal = document.getElementById('language-confirm-modal');
+  const descEl = document.getElementById('lang-modal-desc');
+
+  if (modal && descEl) {
+    descEl.textContent = `We detected that you're speaking ${langName}. Would you like Aura to switch to ${langName}?`;
+    modal.style.display = 'flex';
+  }
+}
+
+function updateSpeechLanguages(lang) {
+  const fullLangCode = getSpeechLangCode(lang);
+  if (speechConfig.recognition) {
+    speechConfig.recognition.lang = fullLangCode;
+    console.log(`[SpeechToText] Recognition language updated to: ${fullLangCode}`);
+  }
+}
+
+function getSpeechLangCode(lang) {
+  const speechMapping = {
+    'en': 'en-US',
+    'es': 'es-ES',
+    'fr': 'fr-FR',
+    'de': 'de-DE',
+    'pt': 'pt-PT',
+    'ja': 'ja-JP',
+    'ko': 'ko-KR',
+    'ar': 'ar-SA',
+    'hi': 'hi-IN',
+    'it': 'it-IT'
+  };
+  return speechMapping[lang] || 'en-US';
 }

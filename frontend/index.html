@@ -30,7 +30,7 @@
   <header class="top-header" role="banner">
     <div class="brand">
       <div class="brand-logo" aria-hidden="true"></div>
-      <h1 class="brand-name">Aura</h1>
+      <h1 class="brand-name" data-i18n="brand.name">Aura</h1>
     </div>
     <div class="status-badge" id="live-indicator">Matchday Live</div>
   </header>
@@ -62,7 +62,7 @@
         <article class="dashboard-card" id="card-weather">
           <div class="card-header-with-icon">
             <span aria-hidden="true">☀️</span>
-            <h3>Weather Status</h3>
+            <h3 data-i18n="dashboard.weather">Weather Status</h3>
           </div>
           <p class="card-text" id="weather-text">Sunny, 28°C. Drink plenty of water today.</p>
         </article>
@@ -71,7 +71,7 @@
         <article class="dashboard-card" id="card-crowd">
           <div class="card-header-with-icon">
             <span aria-hidden="true">👥</span>
-            <h3>Gate Traffic</h3>
+            <h3 data-i18n="dashboard.crowd_density">Gate Traffic</h3>
           </div>
           <p class="card-text" id="crowd-text">Gate B and C are highly congested. Access via Gate D (Bud Light) is clear and accessible.</p>
         </article>
@@ -80,7 +80,7 @@
         <article class="dashboard-card" id="card-transit">
           <div class="card-header-with-icon">
             <span aria-hidden="true">🚆</span>
-            <h3>Transit Updates</h3>
+            <h3 data-i18n="dashboard.facilities">Transit Updates</h3>
           </div>
           <p class="card-text" id="transit-text">NJ Transit trains running normally from Meadowlands Station (15-min wait).</p>
         </article>
@@ -89,7 +89,7 @@
         <article class="dashboard-card" id="card-recommendation" style="grid-column: 1 / -1; border-left: 5px solid var(--color-secondary);">
           <div class="card-header-with-icon">
             <span aria-hidden="true">💡</span>
-            <h3>Aura Ambient Prompt</h3>
+            <h3 data-i18n="dashboard.route_rec">Aura Ambient Prompt</h3>
           </div>
           <p class="card-text" id="recommendation-text" style="font-weight:600; color:var(--text-primary);">"Gates open in 10 minutes. Head to Gate D to bypass line congestion."</p>
         </article>
@@ -101,18 +101,18 @@
       <h2 id="heading-navigation" class="sr-only">Route Navigator</h2>
       
       <div class="settings-section">
-        <h3 style="margin-bottom:12px;">Route Plan</h3>
+        <h3 style="margin-bottom:12px;" data-i18n="navigate.route_plan">Route Plan</h3>
         <form id="navigation-form" onsubmit="event.preventDefault();">
           <div class="form-group">
-            <label class="form-label" for="nav-origin">Current Location</label>
+            <label class="form-label" for="nav-origin" data-i18n="navigate.current_location">Current Location</label>
             <select class="form-select" id="nav-origin">
-              <option value="Current Location">GPS (Current Location)</option>
+              <option value="Current Location" data-i18n="navigate.current_location">GPS (Current Location)</option>
               <option value="Section 114">Section 114</option>
               <option value="Meadowlands Station">Meadowlands Transit Station</option>
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label" for="nav-destination">Go To</label>
+            <label class="form-label" for="nav-destination" data-i18n="navigate.go_to">Go To</label>
             <select class="form-select" id="nav-destination">
               <option value="Restroom">Nearest restroom (Low wait times)</option>
               <option value="Gate D">Gate D (Clear Exit)</option>
@@ -120,7 +120,7 @@
               <option value="Burger Grill Section 118">Concession: Burger Grill 118</option>
             </select>
           </div>
-          <button class="btn btn-primary btn-large" type="button" id="btn-get-directions" aria-label="Calculate directions">
+          <button class="btn btn-primary btn-large" type="button" id="btn-get-directions" aria-label="Calculate directions" data-i18n="navigate.get_route">
             Get Context-Optimized Route
           </button>
         </form>
@@ -179,8 +179,8 @@
       <h2 id="heading-camera" class="sr-only">Sign Translator</h2>
       
       <div class="settings-section">
-        <h3 style="margin-bottom:12px;">Sign Translation Camera</h3>
-        <p class="card-text" style="margin-bottom:16px;">
+        <h3 style="margin-bottom:12px;" data-i18n="camera.title">Sign Translation Camera</h3>
+        <p class="card-text" style="margin-bottom:16px;" data-i18n="camera.subtitle">
           Take a photo of any stadium sign, menu board, or facility notice to read description and auto-translate to your language.
         </p>
 
@@ -201,7 +201,7 @@
         </div>
 
         <div style="display:flex; gap:10px;">
-          <button class="btn btn-primary" style="flex:1;" id="btn-camera-toggle" aria-label="Open or Close Camera">
+          <button class="btn btn-primary" style="flex:1;" id="btn-camera-toggle" aria-label="Open or Close Camera" data-i18n="camera.take_photo">
             Start Camera
           </button>
           <button class="btn btn-secondary" id="btn-camera-capture" disabled aria-label="Capture photo">
@@ -211,7 +211,7 @@
         
         <!-- File Picker Fallback for local testing or sandbox environment -->
         <div style="margin-top: 16px; border-top: 1px solid var(--color-border); padding-top: 16px;">
-          <label class="form-label" for="camera-file-upload">Or select a mock sign file:</label>
+          <label class="form-label" for="camera-file-upload" data-i18n="camera.select_gallery">Or select a mock sign file:</label>
           <input type="file" id="camera-file-upload" accept="image/*" class="form-input" style="padding-top:10px;" />
         </div>
       </div>
@@ -265,7 +265,7 @@
             🎤
           </button>
           
-          <input type="text" class="chat-input" id="chat-text-input" placeholder="Type or ask Aura..." aria-label="Message text entry" />
+          <input type="text" class="chat-input" id="chat-text-input" placeholder="Type or ask Aura..." aria-label="Message text entry" data-i18n-placeholder="chat.placeholder" data-i18n-aria="chat.placeholder" />
           
           <!-- Send button -->
           <button class="chat-action-btn send" id="btn-chat-send" aria-label="Send message">
@@ -281,33 +281,33 @@
       
       <!-- User Profile Summary -->
       <div class="settings-section">
-        <h3 style="margin-bottom:12px;">Match Session Ticket</h3>
-        <p><strong>Holder:</strong> World Cup Fan</p>
-        <p><strong>Section:</strong> 114, Row 12, Seat 4</p>
-        <p><strong>Gate Assigned:</strong> Gate D</p>
+        <h3 style="margin-bottom:12px;" data-i18n="settings.ticket">Match Session Ticket</h3>
+        <p><strong data-i18n="settings.holder">Holder:</strong> World Cup Fan</p>
+        <p><strong data-i18n="settings.section">Section:</strong> 114, Row 12, Seat 4</p>
+        <p><strong data-i18n="settings.gate">Gate Assigned:</strong> Gate D</p>
       </div>
 
       <!-- Accessibility Settings panel -->
       <div class="settings-section">
-        <h3 style="margin-bottom:12px;">Accessibility Controls</h3>
+        <h3 style="margin-bottom:12px;" data-i18n="settings.accessibility_title">Accessibility Controls</h3>
         
         <!-- Font Size Multiplier Slider -->
         <div class="settings-row">
           <div class="settings-label-group">
-            <label class="settings-title" for="settings-font-size">Adjust Text Size</label>
+            <label class="settings-title" for="settings-font-size" data-i18n="settings.text_size">Adjust Text Size</label>
             <span class="settings-desc">Increase font visibility scaling</span>
           </div>
           <select id="settings-font-size" class="form-select" style="width:120px;">
-            <option value="1.0">Standard</option>
-            <option value="1.2">Large (120%)</option>
-            <option value="1.4">Extra Large (140%)</option>
+            <option value="1.0" data-i18n="settings.options.standard">Standard</option>
+            <option value="1.2" data-i18n="settings.options.large">Large (120%)</option>
+            <option value="1.4" data-i18n="settings.options.xlarge">Extra Large (140%)</option>
           </select>
         </div>
 
         <!-- High Contrast Mode Toggle -->
         <div class="settings-row">
           <div class="settings-label-group">
-            <span class="settings-title">High Contrast Mode</span>
+            <span class="settings-title" data-i18n="settings.contrast">High Contrast Mode</span>
             <span class="settings-desc">Increase contrast ratio (WCAG AA)</span>
           </div>
           <button class="btn btn-secondary" id="btn-toggle-contrast" role="switch" aria-checked="false" aria-label="Toggle High Contrast Mode">
@@ -318,7 +318,7 @@
         <!-- Dyslexia Font style Toggle -->
         <div class="settings-row">
           <div class="settings-label-group">
-            <span class="settings-title">Dyslexia-Friendly Text</span>
+            <span class="settings-title" data-i18n="settings.dyslexia">Dyslexia-Friendly Text</span>
             <span class="settings-desc">Use weighted shapes for readability</span>
           </div>
           <button class="btn btn-secondary" id="btn-toggle-dyslexia" role="switch" aria-checked="false" aria-label="Toggle Dyslexia Font">
@@ -329,7 +329,7 @@
         <!-- Reduced Motion Mode Toggle -->
         <div class="settings-row">
           <div class="settings-label-group">
-            <span class="settings-title">Reduced Motion Mode</span>
+            <span class="settings-title" data-i18n="settings.motion">Reduced Motion Mode</span>
             <span class="settings-desc">Disable sliding overlays and alerts</span>
           </div>
           <button class="btn btn-secondary" id="btn-toggle-motion" role="switch" aria-checked="false" aria-label="Toggle Reduced Motion">
@@ -340,7 +340,7 @@
         <!-- Simple Language Mode Toggle -->
         <div class="settings-row">
           <div class="settings-label-group">
-            <span class="settings-title">Simple Language Mode</span>
+            <span class="settings-title" data-i18n="settings.simple">Simple Language Mode</span>
             <span class="settings-desc">Instruct AI to use clear, direct summaries</span>
           </div>
           <button class="btn btn-secondary" id="btn-toggle-simple-lang" role="switch" aria-checked="false" aria-label="Toggle Simple Language Mode">
@@ -364,15 +364,14 @@
   </main>
 
   <!-- Navigation bar sticky to bottom -->
-  <nav class="bottom-nav" role="navigation" aria-label="Primary Navigation">
-    <button class="nav-button active" data-target="screen-dashboard" aria-label="Home Dashboard">
+  <nav class="bottom-nav" role="navigation" aria    <button class="nav-button active" data-target="screen-dashboard" aria-label="Home Dashboard">
       <span class="nav-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
           <polyline points="9 22 9 12 15 12 15 22"/>
         </svg>
       </span>
-      <span>Dashboard</span>
+      <span data-i18n="nav.dashboard">Dashboard</span>
     </button>
     <button class="nav-button" data-target="screen-navigation" aria-label="Route Navigator">
       <span class="nav-icon" aria-hidden="true">
@@ -382,7 +381,7 @@
           <line x1="15" x2="15" y1="6" y2="21"/>
         </svg>
       </span>
-      <span>Navigate</span>
+      <span data-i18n="nav.navigate">Navigate</span>
     </button>
     <button class="nav-button" data-target="screen-camera" aria-label="Sign Translator Camera">
       <span class="nav-icon" aria-hidden="true">
@@ -391,7 +390,7 @@
           <circle cx="12" cy="13" r="3"/>
         </svg>
       </span>
-      <span>Camera</span>
+      <span data-i18n="nav.camera">Camera</span>
     </button>
     <button class="nav-button" data-target="screen-chat" aria-label="Voice and Chat Assistant">
       <span class="nav-icon" aria-hidden="true">
@@ -399,7 +398,7 @@
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
         </svg>
       </span>
-      <span>Aura AI</span>
+      <span data-i18n="nav.chat">Aura AI</span>
     </button>
     <button class="nav-button" data-target="screen-profile" aria-label="Profile Settings">
       <span class="nav-icon" aria-hidden="true">
@@ -408,9 +407,23 @@
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
         </svg>
       </span>
-      <span>Settings</span>
+      <span data-i18n="nav.settings">Settings</span>
     </button>
   </nav>
+
+  <!-- Language Detection Confirmation Modal -->
+  <div id="language-confirm-modal" class="modal-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title">
+    <div class="modal-content">
+      <h3 id="lang-modal-title" data-i18n="lang_modal.title">Language Detected</h3>
+      <p id="lang-modal-desc" data-i18n="lang_modal.desc">We detected that you are using another language. Would you like Aura to switch to this language?</p>
+      <div class="modal-buttons">
+        <button class="btn btn-primary" id="btn-lang-switch" data-i18n="lang_modal.switch">Switch</button>
+        <button class="btn btn-secondary" id="btn-lang-cancel" data-i18n="lang_modal.cancel">Not now</button>
+        <button class="btn btn-secondary" id="btn-lang-always" data-i18n="lang_modal.always">Always remember</button>
+        <button class="btn btn-secondary" id="btn-lang-never" data-i18n="lang_modal.never">Never ask again</button>
+      </div>
+    </div>
+  </div>
 
   <!-- PWA Core scripts -->
   <script type="module" src="app.js"></script>

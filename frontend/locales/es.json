@@ -1,0 +1,69 @@
+{
+  "brand": {
+    "name": "Aura"
+  },
+  "nav": {
+    "dashboard": "Inicio",
+    "navigate": "Navegar",
+    "camera": "Cámara",
+    "chat": "Aura AI",
+    "settings": "Configuración"
+  },
+  "dashboard": {
+    "match_timeline": "Cronología del Partido",
+    "crowd_density": "Densidad de Multitud",
+    "gate_assigned": "Puerta Asignada",
+    "route_rec": "Recomendación de Ruta",
+    "facilities": "Instalaciones Cercanas",
+    "weather": "Clima y Alertas"
+  },
+  "navigate": {
+    "route_plan": "Plan de Ruta",
+    "current_location": "GPS (Ubicación Actual)",
+    "go_to": "Ir A",
+    "get_route": "Obtener Ruta Optimizada por Contexto"
+  },
+  "camera": {
+    "title": "Cámara Traductora de Señales",
+    "subtitle": "Escanee las señales del estadio para traducir y navegar",
+    "take_photo": "Tomar Foto",
+    "select_gallery": "Seleccionar de la galería",
+    "result": "Resultado del Análisis",
+    "detected": "Detectado",
+    "translation": "Traducción"
+  },
+  "chat": {
+    "placeholder": "Escriba o pregunte a Aura...",
+    "suggest_restroom": "Buscar baño",
+    "suggest_exit": "Salir de forma segura",
+    "suggest_rules": "Reglas del estadio",
+    "suggest_food": "Tiempos de comida",
+    "welcome": "Hola, soy Aura. Entiendo su boleto del partido y el contexto de ubicación. Pregúnteme cualquier cosa sobre tiempos de espera de baños, rutas de salida, reglas o servicios accesibles."
+  },
+  "settings": {
+    "ticket": "Boleto de Sesión de Partido",
+    "holder": "Titular",
+    "section": "Sección",
+    "gate": "Puerta Asignada",
+    "accessibility_title": "Controles de Accesibilidad",
+    "text_size": "Ajustar Tamaño de Texto",
+    "contrast": "Modo de Alto Contraste",
+    "dyslexia": "Texto para Dislexia",
+    "motion": "Movimiento Reducido",
+    "simple": "Lenguaje Sencillo",
+    "step_free": "Rutas sin Escalones",
+    "options": {
+      "standard": "Estándar",
+      "large": "Grande (120%)",
+      "xlarge": "Extra Grande (140%)"
+    }
+  },
+  "lang_modal": {
+    "title": "Idioma Detectado",
+    "desc": "Detectamos que está hablando español. ¿Le gustaría que Aura cambie a español?",
+    "switch": "Cambiar",
+    "cancel": "Ahora no",
+    "always": "Recordar siempre",
+    "never": "No volver a preguntar"
+  }
+}

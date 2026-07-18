@@ -1,0 +1,69 @@
+{
+  "brand": {
+    "name": "Aura"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "navigate": "Navigate",
+    "camera": "Camera",
+    "chat": "Aura AI",
+    "settings": "Settings"
+  },
+  "dashboard": {
+    "match_timeline": "Match Timeline",
+    "crowd_density": "Crowd Density",
+    "gate_assigned": "Gate Assigned",
+    "route_rec": "Route Recommendation",
+    "facilities": "Nearby Facilities",
+    "weather": "Weather & Alerts"
+  },
+  "navigate": {
+    "route_plan": "Route Plan",
+    "current_location": "GPS (Current Location)",
+    "go_to": "Go To",
+    "get_route": "Get Context-Optimized Route"
+  },
+  "camera": {
+    "title": "Sign Translator Camera",
+    "subtitle": "Scan stadium signage to translate and navigate",
+    "take_photo": "Take Photo",
+    "select_gallery": "Select from gallery",
+    "result": "Analysis Result",
+    "detected": "Detected",
+    "translation": "Translation"
+  },
+  "chat": {
+    "placeholder": "Type or ask Aura...",
+    "suggest_restroom": "Find restroom",
+    "suggest_exit": "Exit safely",
+    "suggest_rules": "Stadium rules",
+    "suggest_food": "Food wait times",
+    "welcome": "Hi, I'm Aura. I understand your match ticket and location context. Ask me anything about restroom wait times, exit routes, rules, or accessible amenities."
+  },
+  "settings": {
+    "ticket": "Match Session Ticket",
+    "holder": "Holder",
+    "section": "Section",
+    "gate": "Gate Assigned",
+    "accessibility_title": "Accessibility Controls",
+    "text_size": "Adjust Text Size",
+    "contrast": "High Contrast Mode",
+    "dyslexia": "Dyslexia-Friendly Text",
+    "motion": "Reduced Motion Mode",
+    "simple": "Simple Language Mode",
+    "step_free": "Step-Free Routing",
+    "options": {
+      "standard": "Standard",
+      "large": "Large (120%)",
+      "xlarge": "Extra Large (140%)"
+    }
+  },
+  "lang_modal": {
+    "title": "Language Detected",
+    "desc": "We detected that you are using another language. Would you like Aura to switch to English?",
+    "switch": "Switch",
+    "cancel": "Not now",
+    "always": "Always remember",
+    "never": "Never ask again"
+  }
+}

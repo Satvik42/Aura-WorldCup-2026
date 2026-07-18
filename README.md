@@ -114,3 +114,39 @@ When the PWA frontend is hosted separately on Firebase Hosting, it must explicit
    ```bash
    firebase deploy --only hosting
    ```
+
+---
+
+## Context-Aware Multilingual Experience
+
+Aura incorporates language directly as a core context signal, ensuring a natural, highly accessible experience for international stadium visitors.
+
+### 1. Language Context Engine
+The user's preferred language is dynamically loaded and integrated into the **Context Engine**. When context synchronizations or chat queries occur, the `languageContext` (containing the preferred language code and auto-detection settings) is sent as part of the request payload, instructing Gemini to respond strictly in the preferred language.
+
+### 2. Localization Architecture
+* **Centralized Localization**: Translations are located in standard JSON files under `frontend/locales/` (e.g. `en.json`, `es.json`, `fr.json`).
+* **DOM Decorator Engine**: UI elements are decorated with `data-i18n`, `data-i18n-placeholder`, and `data-i18n-aria` attributes. The frontend `LocalizationService` (in `frontend/services/localizationService.js`) lazy-loads the active dictionary pack, caches it in memory, and translates elements inline without page reloads.
+* **Service Worker Caching**: The locales directory is pre-cached in `sw.js` (under cache storage `aura-v7`) ensuring 100% offline availability of translation packs.
+
+### 3. Language Detection Flow
+1. **Detection Layer**: Text inputs are analyzed dynamically on the backend using a specialized Gemini evaluation.
+2. **Confidence-Based Switching**: If Gemini detects that the user is typing/speaking in a different language with **>90% confidence**, the frontend receives this recommendation and triggers a lightweight, screen-reader-accessible confirmation modal.
+3. **Persisted Choice**: The user can choose to switch language for the session, remember it permanently (stored in `localStorage` and synchronized with the user profile), skip it, or block detection permanently ("Never ask again").
+
+### 4. Speech and Voice Navigation Flow
+* **Speech to Text**: The browser's Web Speech API (`SpeechRecognition`) is dynamically updated with the active language mapping (e.g. `es-ES` for Spanish) so it understands spoken language in the selected dialect.
+* **Speech Synthesis**: Output speech utterances are dynamically set to the active language code, matching voice synthesis with response text.
+* **Localized Instructions**: Stadium queue details, directions, alerts, and accessibility instructions are fully translated by Gemini before being delivered.
+
+### 5. Fallback Strategy
+If translation files are missing, the UI defaults to English. If the Gemini API experiences service limits or network failures, the request falls back gracefully to a structured mock generator that provides localized text, ensuring the application remains robust and responsive at all times.
+
+---
+
+## Running Multilingual Integration Tests
+
+To run the dedicated backend integration tests for language detection and schema compliance:
+```bash
+node backend/scripts/multilingual_tests.js
+```

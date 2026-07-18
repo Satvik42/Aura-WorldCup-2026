@@ -1,0 +1,69 @@
+{
+  "brand": {
+    "name": "Aura"
+  },
+  "nav": {
+    "dashboard": "Accueil",
+    "navigate": "Naviguer",
+    "camera": "Appareil photo",
+    "chat": "Aura AI",
+    "settings": "Paramètres"
+  },
+  "dashboard": {
+    "match_timeline": "Déroulement du Match",
+    "crowd_density": "Densité de Foule",
+    "gate_assigned": "Porte Assignée",
+    "route_rec": "Recommandation d'Itinéraire",
+    "facilities": "Installations Proches",
+    "weather": "Météo et Alertes"
+  },
+  "navigate": {
+    "route_plan": "Plan de Route",
+    "current_location": "GPS (Position Actuelle)",
+    "go_to": "Aller À",
+    "get_route": "Calculer l'Itinéraire Optimisé"
+  },
+  "camera": {
+    "title": "Traducteur de Panneaux",
+    "subtitle": "Scannez les panneaux du stade pour traduire et naviguer",
+    "take_photo": "Prendre une photo",
+    "select_gallery": "Choisir de la galerie",
+    "result": "Résultat de l'Analyse",
+    "detected": "Détecté",
+    "translation": "Traduction"
+  },
+  "chat": {
+    "placeholder": "Écrivez ou demandez à Aura...",
+    "suggest_restroom": "Trouver des toilettes",
+    "suggest_exit": "Sortir en sécurité",
+    "suggest_rules": "Règles du stade",
+    "suggest_food": "Attente nourriture",
+    "welcome": "Bonjour, je suis Aura. Je connais votre billet de match et votre position. Demandez-moi des infos sur les toilettes, les sorties de secours ou l'accessibilité."
+  },
+  "settings": {
+    "ticket": "Billet de Match",
+    "holder": "Détenteur",
+    "section": "Section",
+    "gate": "Porte Assignée",
+    "accessibility_title": "Contrôles d'Accessibilité",
+    "text_size": "Taille du texte",
+    "contrast": "Mode Contraste Élevé",
+    "dyslexia": "Police pour Dyslexie",
+    "motion": "Mouvements Réduits",
+    "simple": "Langage Simplifié",
+    "step_free": "Itinéraire sans marches",
+    "options": {
+      "standard": "Standard",
+      "large": "Grand (120%)",
+      "xlarge": "Très Grand (140%)"
+    }
+  },
+  "lang_modal": {
+    "title": "Langue Détectée",
+    "desc": "Nous avons détecté du français. Souhaitez-vous que Aura passe en français ?",
+    "switch": "Changer",
+    "cancel": "Pas maintenant",
+    "always": "Toujours retenir",
+    "never": "Ne plus demander"
+  }
+}

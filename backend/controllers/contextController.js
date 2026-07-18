@@ -9,7 +9,8 @@ export async function buildUnifiedContext(req, res) {
       stadiumId = null, 
       accessibility = {}, 
       preferences = {},
-      deviceLanguage = "en"
+      deviceLanguage = "en",
+      languageContext = { preferredLanguage: "en", autoDetectBlocked: false }
     } = req.body;
 
     const lat = location.latitude;
@@ -52,6 +53,10 @@ export async function buildUnifiedContext(req, res) {
       timestamp: new Date().toISOString(),
       userId,
       deviceLanguage,
+      languageContext: {
+        preferredLanguage: languageContext.preferredLanguage || "en",
+        autoDetectBlocked: languageContext.autoDetectBlocked || false
+      },
       location: {
         latitude: lat || null,
         longitude: lng || null,

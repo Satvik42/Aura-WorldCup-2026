@@ -1,0 +1,69 @@
+{
+  "brand": {
+    "name": "Aura"
+  },
+  "nav": {
+    "dashboard": "Bacheca",
+    "navigate": "Naviga",
+    "camera": "Fotocamera",
+    "chat": "Aura AI",
+    "settings": "Impostazioni"
+  },
+  "dashboard": {
+    "match_timeline": "Cronologia Partita",
+    "crowd_density": "Affluenza Pubblico",
+    "gate_assigned": "Cancello Assegnato",
+    "route_rec": "Percorso Consigliato",
+    "facilities": "Servizi Vicini",
+    "weather": "Meteo e Allerte"
+  },
+  "navigate": {
+    "route_plan": "Piano di Percorso",
+    "current_location": "GPS (Posizione Attuale)",
+    "go_to": "Vai A",
+    "get_route": "Calcola Percorso Ottimizzato"
+  },
+  "camera": {
+    "title": "Traduttore di Cartelli",
+    "subtitle": "Inquadra i cartelli dello stadio per tradurre e ricevere indicazioni",
+    "take_photo": "Scatta Foto",
+    "select_gallery": "Scegli dalla galleria",
+    "result": "Risultato dell'Analisi",
+    "detected": "Rilevato",
+    "translation": "Traduzione"
+  },
+  "chat": {
+    "placeholder": "Digita o chiedi ad Aura...",
+    "suggest_restroom": "Trova bagno",
+    "suggest_exit": "Esci in sicurezza",
+    "suggest_rules": "Regole dello stadio",
+    "suggest_food": "Attese cibo",
+    "welcome": "Ciao, sono Aura. Conosco il tuo biglietto e la tua posizione. Chiedimi informazioni su code ai bagni, uscite di sicurezza, regole o accessibilità."
+  },
+  "settings": {
+    "ticket": "Biglietto Partita",
+    "holder": "Titolare",
+    "section": "Settore",
+    "gate": "Cancello Assegnato",
+    "accessibility_title": "Controlli di Accessibilità",
+    "text_size": "Dimensione Testo",
+    "contrast": "Modalità Alto Contrasto",
+    "dyslexia": "Caratteri per Dislessia",
+    "motion": "Movimento Ridotto",
+    "simple": "Linguaggio Semplificato",
+    "step_free": "Percorso senza Gradini",
+    "options": {
+      "standard": "Standard",
+      "large": "Grande (120%)",
+      "xlarge": "Molto Grande (140%)"
+    }
+  },
+  "lang_modal": {
+    "title": "Lingua Rilevata",
+    "desc": "Abbiamo rilevato la lingua italiana. Vuoi che Aura passi in italiano?",
+    "switch": "Cambia",
+    "cancel": "Non ora",
+    "always": "Ricorda sempre",
+    "never": "Non chiedere più"
+  }
+}

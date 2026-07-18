@@ -1,0 +1,69 @@
+{
+  "brand": {
+    "name": "Aura"
+  },
+  "nav": {
+    "dashboard": "ダッシュボード",
+    "navigate": "ナビ",
+    "camera": "カメラ",
+    "chat": "Aura AI",
+    "settings": "設定"
+  },
+  "dashboard": {
+    "match_timeline": "タイムライン",
+    "crowd_density": "混雑状況",
+    "gate_assigned": "指定ゲート",
+    "route_rec": "おすすめルート",
+    "facilities": "近くの施設",
+    "weather": "天気と警告"
+  },
+  "navigate": {
+    "route_plan": "ルート計画",
+    "current_location": "GPS (現在地)",
+    "go_to": "目的地",
+    "get_route": "最適ルートを表示"
+  },
+  "camera": {
+    "title": "看板翻訳カメラ",
+    "subtitle": "スタジアムの案内板をスキャンして翻訳・ナビゲートします",
+    "take_photo": "写真を撮る",
+    "select_gallery": "ギャラリーから選択",
+    "result": "分析結果",
+    "detected": "検出言語",
+    "translation": "翻訳結果"
+  },
+  "chat": {
+    "placeholder": "質問を入力してください...",
+    "suggest_restroom": "トイレを探す",
+    "suggest_exit": "安全に退場する",
+    "suggest_rules": "スタジアム規則",
+    "suggest_food": "飲食店の待ち時間",
+    "welcome": "こんにちは、Auraです。お客様のチケット情報と位置情報を把握しています。トイレの待ち時間、避難経路、ルール、バリアフリー対応について何でもお尋ねください。"
+  },
+  "settings": {
+    "ticket": "観戦チケット",
+    "holder": "氏名",
+    "section": "セクション",
+    "gate": "指定ゲート",
+    "accessibility_title": "ユーザー補助設定",
+    "text_size": "文字サイズの調整",
+    "contrast": "高コントラストモード",
+    "dyslexia": "ディスレクシア対応フォント",
+    "motion": "視覚効果を減らす",
+    "simple": "簡単な言葉で説明",
+    "step_free": "段差のないルート",
+    "options": {
+      "standard": "標準",
+      "large": "大 (120%)",
+      "xlarge": "特大 (140%)"
+    }
+  },
+  "lang_modal": {
+    "title": "言語を検出しました",
+    "desc": "日本語が検出されました。インターフェースを日本語に切り替えますか？",
+    "switch": "切り替える",
+    "cancel": "いいえ",
+    "always": "常に記憶する",
+    "never": "今後表示しない"
+  }
+}

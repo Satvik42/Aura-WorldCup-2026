@@ -1,11 +1,22 @@
-const CACHE_NAME = 'aura-v6';
+const CACHE_NAME = 'aura-v7';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './styles/main.css',
   './styles/variables.css',
   './app.js',
-  './manifest.json'
+  './manifest.json',
+  './services/localizationService.js',
+  './locales/en.json',
+  './locales/es.json',
+  './locales/fr.json',
+  './locales/de.json',
+  './locales/pt.json',
+  './locales/ja.json',
+  './locales/ko.json',
+  './locales/ar.json',
+  './locales/hi.json',
+  './locales/it.json'
 ];
 
 // Install Lifecycle Event

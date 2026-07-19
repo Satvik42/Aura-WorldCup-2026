@@ -7,7 +7,9 @@ import { localizationService } from './services/localizationService.js';
 
 // Configure API base URL for Render service (e.g. 'https://aura-backend.onrender.com').
 // Leave as empty string to default to relative paths when served statically by the backend.
-const API_BASE_URL = 'https://aura-backend-hkzp.onrender.com';
+const API_BASE_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+  ? 'http://localhost:8080'
+  : 'https://aura-backend-hkzp.onrender.com';
 
 
 // Global State

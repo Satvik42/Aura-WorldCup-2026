@@ -15,7 +15,7 @@ dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 dotenv.config();
 
 const apiKey = process.env.GEMINI_API_KEY;
-const modelName = process.env.GEMINI_MODEL || 'gemini-3-flash';
+const modelName = process.env.GEMINI_MODEL || 'gemini-1.5-flash';
 
 let ai = null;
 if (apiKey) {
@@ -126,9 +126,8 @@ class GeminiService {
     }
 
     const modelsToTry = [
-      process.env.GEMINI_MODEL || 'gemini-3-flash',
-      'gemini-2.5-flash',
-      'gemini-1.5-flash'
+      process.env.GEMINI_MODEL || 'gemini-1.5-flash',
+      'gemini-2.5-flash'
     ];
 
     let lastError = null;
@@ -169,23 +168,39 @@ class GeminiService {
 
     const { systemInstruction, prompt } = buildChatPrompt(unifiedContext, previousMessages, userInput);
 
-    try {
-      const response = await ai.models.generateContent({
-        model: modelName,
-        contents: [prompt],
-        config: {
-          systemInstruction,
-          responseMimeType: "application/json",
-          responseSchema: chatResponseSchema,
-          temperature: 0.2
-        }
-      });
+    const modelsToTry = [
+      process.env.GEMINI_MODEL || 'gemini-1.5-flash',
+      'gemini-2.5-flash'
+    ];
 
-      return JSON.parse(response.text);
-    } catch (error) {
-      console.error('[GeminiService] Error calling Gemini API:', error.message);
-      return this.generateMockChatResponse(userInput, unifiedContext);
+    let lastError = null;
+    for (const model of modelsToTry) {
+      try {
+        console.log(`[GeminiService] Attempting chat content generation with model: ${model}`);
+        const response = await ai.models.generateContent({
+          model,
+          contents: [prompt],
+          config: {
+            systemInstruction,
+            responseMimeType: "application/json",
+            responseSchema: chatResponseSchema,
+            temperature: 0.2
+          }
+        });
+        console.log(`[GeminiService] Successfully generated chat content using model: ${model}`);
+        return JSON.parse(response.text);
+      } catch (error) {
+        lastError = error;
+        const msg = error.message || '';
+        if (!msg.includes('not found') && !msg.includes('404') && !msg.includes('supported for generateContent')) {
+          break;
+        }
+        console.warn(`[GeminiService] Model ${model} is not supported or not found in getChatResponse. Trying next fallback...`);
+      }
     }
+
+    console.error('[GeminiService] Error calling Gemini API in getChatResponse:', lastError.message);
+    return this.generateMockChatResponse(userInput, unifiedContext);
   }
 
   async getVisionAnalysis(base64ImageBuffer, mimeType, unifiedContext) {
@@ -197,9 +212,8 @@ class GeminiService {
     const prompt = buildVisionPrompt(unifiedContext);
 
     const modelsToTry = [
-      process.env.GEMINI_MODEL || 'gemini-3-flash',
-      'gemini-2.5-flash',
-      'gemini-1.5-flash'
+      process.env.GEMINI_MODEL || 'gemini-1.5-flash',
+      'gemini-2.5-flash'
     ];
 
     let lastError = null;

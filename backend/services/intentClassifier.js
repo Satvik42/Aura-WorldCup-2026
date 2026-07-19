@@ -8,7 +8,7 @@ const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 dotenv.config();
 const apiKey = process.env.GEMINI_API_KEY;
-const modelName = process.env.GEMINI_MODEL || 'gemini-3-flash';
+const modelName = process.env.GEMINI_MODEL || 'gemini-1.5-flash';
 
 let ai = null;
 if (apiKey) {
@@ -49,9 +49,8 @@ export async function classifyIntent(text) {
   }
 
   const modelsToTry = [
-    process.env.GEMINI_MODEL || 'gemini-3-flash',
-    'gemini-2.5-flash',
-    'gemini-1.5-flash'
+    process.env.GEMINI_MODEL || 'gemini-1.5-flash',
+    'gemini-2.5-flash'
   ];
 
   let lastError = null;

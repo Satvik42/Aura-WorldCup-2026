@@ -37,7 +37,10 @@
     "select_gallery": "ギャラリーから選択",
     "result": "分析結果",
     "detected": "検出言語",
-    "translation": "翻訳結果"
+    "translation": "翻訳結果",
+    "no_text_detected": "読み取り可能なテキストが検出されませんでした",
+    "error_title": "分析に失敗しました",
+    "error_desc": "画像分析サービスは一時的に利用できません。もう一度お試しください。"
   },
   "chat": {
     "placeholder": "質問を入力してください...",

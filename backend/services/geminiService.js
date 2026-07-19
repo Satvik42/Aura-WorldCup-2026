@@ -10,7 +10,7 @@ import {
 dotenv.config();
 
 const apiKey = process.env.GEMINI_API_KEY;
-const modelName = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const modelName = process.env.GEMINI_MODEL || 'gemini-3-flash';
 
 let ai = null;
 if (apiKey) {
@@ -75,12 +75,43 @@ const chatResponseSchema = {
 const visionResponseSchema = {
   type: "OBJECT",
   properties: {
-    translatedText: { type: "STRING", description: "Translation of any text in the image into the user's preferred language." },
-    description: { type: "STRING", description: "Detailed description of the landmark, gate, or sign seen." },
-    navigationInstructions: { type: "STRING", description: "Context-aware routing directions based on the sign seen." },
-    detectedSignType: { type: "STRING", description: "Type of sign (e.g., restroom, gate, exit, medical, food, information, unknown)." }
+    originalText: { 
+      type: "STRING", 
+      nullable: true,
+      description: "The original extracted text from the sign in its original language, or null if no readable text is present." 
+    },
+    translatedText: { 
+      type: "STRING", 
+      nullable: true,
+      description: "Translation of the extracted text into the user's preferred language, or null if no readable text is present." 
+    },
+    detectedLanguage: { 
+      type: "STRING", 
+      nullable: true,
+      description: "ISO 639-1 code of the detected text language (e.g. 'es', 'fr', 'en'), or null if no text exists." 
+    },
+    detectedSignType: { 
+      type: "STRING", 
+      description: "Type of sign (e.g., restroom, gate, exit, medical, food, information, transport, unknown)." 
+    },
+    confidence: { 
+      type: "NUMBER", 
+      description: "Confidence score between 0.0 and 1.0 of the analysis." 
+    },
+    description: { 
+      type: "STRING", 
+      description: "Detailed description of the landmark, gate, or sign seen (localized in user's preferred language)." 
+    },
+    navigationInstructions: { 
+      type: "STRING", 
+      description: "Context-aware routing directions based on the sign seen, current crowd congestion, accessibility rules, and location context (localized)." 
+    },
+    recommendedAction: { 
+      type: "STRING", 
+      description: "Recommended immediate action for the user based on context and preferences (localized)." 
+    }
   },
-  required: ["translatedText", "description", "navigationInstructions", "detectedSignType"]
+  required: ["originalText", "translatedText", "detectedLanguage", "detectedSignType", "confidence", "description", "navigationInstructions", "recommendedAction"]
 };
 
 class GeminiService {
@@ -113,7 +144,7 @@ class GeminiService {
 
   async getVisionAnalysis(base64ImageBuffer, mimeType, unifiedContext) {
     if (!ai) {
-      return this.generateMockVisionResponse(unifiedContext);
+      throw new Error("Gemini AI Client is not initialized. Please verify your GEMINI_API_KEY.");
     }
 
     const systemInstruction = VISION_SYSTEM_INSTRUCTIONS;
@@ -142,7 +173,7 @@ class GeminiService {
       return JSON.parse(response.text);
     } catch (error) {
       console.error('[GeminiService] Error in Gemini Vision API:', error.message);
-      return this.generateMockVisionResponse(unifiedContext);
+      throw error;
     }
   }
 
@@ -243,17 +274,6 @@ class GeminiService {
     };
   }
 
-  generateMockVisionResponse(context) {
-    const isAzteca = context?.stadium?.id === 'azteca';
-    return {
-      translatedText: isAzteca ? "SALIDA" : "EXIT",
-      description: "A large overhead stadium sign with a green symbol and text showing the direction to the gates and emergency exits.",
-      navigationInstructions: isAzteca 
-        ? "Siga recto por el túnel para llegar a las rampas de salida." 
-        : "Go straight down this corridor to reach Gate D and the shuttle bus pickup area.",
-      detectedSignType: "exit"
-    };
-  }
 }
 
 export const geminiService = new GeminiService();

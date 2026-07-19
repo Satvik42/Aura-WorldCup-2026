@@ -37,7 +37,10 @@
     "select_gallery": "Scegli dalla galleria",
     "result": "Risultato dell'Analisi",
     "detected": "Rilevato",
-    "translation": "Traduzione"
+    "translation": "Traduzione",
+    "no_text_detected": "Nessun testo leggibile rilevato",
+    "error_title": "Analisi fallita",
+    "error_desc": "Il servizio di analisi delle immagini è temporaneamente non disponibile. Riprova."
   },
   "chat": {
     "placeholder": "Digita o chiedi ad Aura...",

@@ -26,17 +26,8 @@ export async function handleVision(req, res) {
   });
 
   try {
-    // Process base64 image data
-    const base64Data = image.replace(/^data:image\/\w+;base64,/, "");
-    const buffer = Buffer.from(base64Data, 'base64');
+    const { buffer, mimeType } = req.validatedImage;
     
-    // Default MIME type to image/jpeg if not extractable
-    let mimeType = 'image/jpeg';
-    const matches = image.match(/^data:([a-zA-Z0-9]+\/[a-zA-Z0-9-.+]+);base64,/);
-    if (matches && matches[1]) {
-      mimeType = matches[1];
-    }
-
     const visionPromise = geminiService.getVisionAnalysis(buffer, mimeType, context);
     const result = await Promise.race([visionPromise, timeoutPromise]);
     timeoutCleared = true;

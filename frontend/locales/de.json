@@ -37,7 +37,10 @@
     "select_gallery": "Aus Galerie wählen",
     "result": "Testergebnis",
     "detected": "Erkannt",
-    "translation": "Übersetzung"
+    "translation": "Übersetzung",
+    "no_text_detected": "Kein lesbarer Text erkannt",
+    "error_title": "Analyse fehlgeschlagen",
+    "error_desc": "Der Bildanalysedienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es erneut."
   },
   "chat": {
     "placeholder": "Schreibe oder frage Aura...",

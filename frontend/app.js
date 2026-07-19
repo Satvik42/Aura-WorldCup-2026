@@ -631,25 +631,47 @@ async function processVisionImage(base64Image) {
 
     const result = await response.json();
 
-    translatedTextEl.textContent = result.translatedText;
-    descEl.textContent = result.description;
-    detectedTypeEl.textContent = result.detectedSignType;
-
-    if (result.navigationInstructions) {
-      navBox.style.display = 'block';
-      navEl.textContent = result.navigationInstructions;
-      speakAudio(`Translation says: ${result.translatedText}. Directions: ${result.navigationInstructions}`);
+    // Support nullable originalText and translatedText
+    if (result.originalText && result.translatedText) {
+      translatedTextEl.textContent = `"${result.originalText}" → "${result.translatedText}"`;
     } else {
-      speakAudio(`Sign translates to: ${result.translatedText}`);
+      const noTextMsg = localizationService.getTranslation('camera.no_text_detected') || 'No readable text detected';
+      translatedTextEl.textContent = noTextMsg;
+    }
+
+    descEl.textContent = result.description;
+    
+    // Include confidence if available
+    const confidencePercent = result.confidence ? ` (${Math.round(result.confidence * 100)}%)` : '';
+    detectedTypeEl.textContent = (result.detectedSignType || 'unknown') + confidencePercent;
+
+    if (result.navigationInstructions || result.recommendedAction) {
+      navBox.style.display = 'block';
+      let instructionsText = result.navigationInstructions || '';
+      if (result.recommendedAction) {
+        instructionsText += `\n\nRecommended Action: ${result.recommendedAction}`;
+      }
+      navEl.textContent = instructionsText;
+
+      const speechPreamble = result.translatedText ? `Translation says: ${result.translatedText}. ` : '';
+      speakAudio(`${speechPreamble}Directions: ${result.navigationInstructions || ''} ${result.recommendedAction || ''}`);
+    } else {
+      navBox.style.display = 'none';
+      if (result.translatedText) {
+        speakAudio(`Sign translates to: ${result.translatedText}`);
+      }
     }
 
   } catch (error) {
     console.error('[Vision] Analysis exception:', error.message);
-    translatedTextEl.textContent = "EXIT / SALIDA";
-    descEl.textContent = "High contrast exit sign warning. Safe egress route.";
-    detectedTypeEl.textContent = "exit";
-    navBox.style.display = 'block';
-    navEl.textContent = "Proceed down concourse to Gate D.";
+    const errorTitle = localizationService.getTranslation('camera.error_title') || 'Analysis Failed';
+    const errorDesc = localizationService.getTranslation('camera.error_desc') || 'The image analysis service is temporarily unavailable. Please try again.';
+    
+    translatedTextEl.textContent = errorTitle;
+    descEl.textContent = errorDesc;
+    detectedTypeEl.textContent = 'unknown';
+    navBox.style.display = 'none';
+    navEl.textContent = '';
   }
 }
 

@@ -37,7 +37,10 @@
     "select_gallery": "Select from gallery",
     "result": "Analysis Result",
     "detected": "Detected",
-    "translation": "Translation"
+    "translation": "Translation",
+    "no_text_detected": "No readable text detected",
+    "error_title": "Analysis Failed",
+    "error_desc": "The image analysis service is temporarily unavailable. Please try again."
   },
   "chat": {
     "placeholder": "Type or ask Aura...",

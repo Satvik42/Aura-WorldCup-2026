@@ -316,9 +316,22 @@ function initChat() {
         })
       });
 
-      if (!response.ok) throw new Error("API failed");
+      let data;
+      if (!response.ok) {
+        try {
+          const errorData = await response.json();
+          if (errorData && errorData.error) {
+            throw new Error(errorData.error);
+          }
+        } catch (e) {
+          if (e.message !== "API failed") {
+            throw e;
+          }
+        }
+        throw new Error("API failed");
+      }
 
-      const data = await response.json();
+      data = await response.json();
       
       // Check for language auto-detection recommendations from backend
       if (data.languageDetection) {
@@ -338,6 +351,19 @@ function initChat() {
         applyAIAdjustments(data.uiAdjustments);
       }
 
+      // Log the trace block on frontend in development mode
+      if (data.metadata && data.metadata.trace) {
+        console.log('--- AURA CHAT TRACE (FRONTEND DEV) ---');
+        console.log('1. Intent detected:', data.metadata.trace.intent, `(${data.metadata.trace.intentConfidence})`);
+        console.log('2. Firestore queried?:', data.metadata.trace.firestoreQueried);
+        console.log('3. Collections queried:', data.metadata.trace.collectionsQueried);
+        console.log('4. Documents retrieved:', data.metadata.trace.collectionsUsed);
+        console.log('5. Gemini prompt generated:', data.metadata.trace.prompt);
+        console.log('6. Gemini response received:', data.text);
+        console.log('7. Frontend rendered response: successfully displayed.');
+        console.log('--------------------------------------');
+      }
+
       // If routing recommendation returned, update map visualizer route
       if (data.routingRecommendation && data.routingRecommendation.steps.length > 0) {
         renderNavigationRoute(data.routingRecommendation);
@@ -345,7 +371,11 @@ function initChat() {
       
     } catch (err) {
       console.error('[Chat] Fetch error:', err);
-      loadingBubble.textContent = "I'm having trouble connecting to stadium services. The nearest restrooms are at Section 124 (3-min wait).";
+      const isBackendError = err.message !== "API failed" && err.message !== "Failed to fetch";
+      const errorMsg = isBackendError 
+        ? `Error: ${err.message}` 
+        : (localizationService.getTranslation('chat.error_message') || "I'm having trouble connecting to stadium services. Please verify your connection and try again.");
+      loadingBubble.textContent = errorMsg;
     }
   }
 

@@ -143,6 +143,83 @@ async function runAssistantTests() {
     failed++;
   }
 
+  // 6. Test General Knowledge Queries
+  try {
+    console.log('\n--- Test 6: General Knowledge Queries ---');
+    const req = {
+      body: {
+        message: "How does the offside rule work in soccer?",
+        context: userContext,
+        history: []
+      }
+    };
+    let responseCode = 200;
+    let responseData = null;
+    const res = {
+      status(code) { responseCode = code; return this; },
+      json(data) { responseData = data; return this; }
+    };
+    await handleChat(req, res);
+    assert(responseCode === 200, `Expected 200. Got: ${responseCode}`);
+    assert(responseData.metadata.source === 'gemini' || responseData.metadata.source === 'mock-fallback', `Expected source gemini or mock-fallback. Got: ${responseData.metadata.source}`);
+    assert(!responseData.metadata.fallbackTriggered || responseData.text.toLowerCase().includes('offside'), 'Expected natural offside explanation');
+  } catch (err) {
+    console.error('[FAIL] Exception in General Knowledge test:', err);
+    failed++;
+  }
+
+  // 7. Test Firestore Miss Flow
+  try {
+    console.log('\n--- Test 7: Firestore Miss Queries ---');
+    const req = {
+      body: {
+        message: "Tell me about rules and regulations in a stadium that does not exist.",
+        context: {
+          ...userContext,
+          stadium: { id: "nonexistent_stadium" }
+        },
+        history: []
+      }
+    };
+    let responseCode = 200;
+    let responseData = null;
+    const res = {
+      status(code) { responseCode = code; return this; },
+      json(data) { responseData = data; return this; }
+    };
+    await handleChat(req, res);
+    assert(responseCode === 200, `Expected 200. Got: ${responseCode}`);
+    assert(responseData.text !== undefined, 'Expected text output even on Firestore miss');
+    assert(!responseData.text.includes('Welcome to Aura'), 'Should not return default welcome response for specific rules questions');
+  } catch (err) {
+    console.error('[FAIL] Exception in Firestore Miss test:', err);
+    failed++;
+  }
+
+  // 8. Test Greetings and Welcome Flow
+  try {
+    console.log('\n--- Test 8: Greetings & Welcome Flow ---');
+    const req = {
+      body: {
+        message: "Hello Aura, I just arrived!",
+        context: userContext,
+        history: []
+      }
+    };
+    let responseCode = 200;
+    let responseData = null;
+    const res = {
+      status(code) { responseCode = code; return this; },
+      json(data) { responseData = data; return this; }
+    };
+    await handleChat(req, res);
+    assert(responseCode === 200, `Expected 200. Got: ${responseCode}`);
+    assert(responseData.text.toLowerCase().includes('welcome') || responseData.text.toLowerCase().includes('bienvenido') || responseData.text.toLowerCase().includes('hi') || responseData.text.toLowerCase().includes('hello'), 'Expected welcome greeting message');
+  } catch (err) {
+    console.error('[FAIL] Exception in Greetings test:', err);
+    failed++;
+  }
+
   console.log(`\n=== CONTEXT-AWARE ASSISTANT TEST SUITE COMPLETED: ${passed} passed, ${failed} failed ===`);
   process.exit(failed > 0 ? 1 : 0);
 }

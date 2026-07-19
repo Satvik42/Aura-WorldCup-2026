@@ -48,7 +48,8 @@
     "suggest_exit": "Salir de forma segura",
     "suggest_rules": "Reglas del estadio",
     "suggest_food": "Tiempos de comida",
-    "welcome": "Hola, soy Aura. Entiendo su boleto del partido y el contexto de ubicación. Pregúnteme cualquier cosa sobre tiempos de espera de baños, rutas de salida, reglas o servicios accesibles."
+    "welcome": "Hola, soy Aura. Entiendo su boleto del partido y el contexto de ubicación. Pregúnteme cualquier cosa sobre tiempos de espera de baños, rutas de salida, reglas o servicios accesibles.",
+    "error_message": "Tengo problemas para conectarme a los servicios del estadio. Verifique su conexión e intente de nuevo."
   },
   "settings": {
     "ticket": "Boleto de Sesión de Partido",

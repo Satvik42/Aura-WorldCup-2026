@@ -1,7 +1,7 @@
 import { db } from '../config/firebase.js';
 import * as mockData from '../utils/mockData.js';
 
-let useMock = false;
+let useMock = process.env.NODE_ENV === 'test';
 
 class FirestoreService {
   async getStadium(id) {

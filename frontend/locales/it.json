@@ -48,7 +48,8 @@
     "suggest_exit": "Esci in sicurezza",
     "suggest_rules": "Regole dello stadio",
     "suggest_food": "Attese cibo",
-    "welcome": "Ciao, sono Aura. Conosco il tuo biglietto e la tua posizione. Chiedimi informazioni su code ai bagni, uscite di sicurezza, regole o accessibilità."
+    "welcome": "Ciao, sono Aura. Conosco il tuo biglietto e la tua posizione. Chiedimi informazioni su code ai bagni, uscite di sicurezza, regole o accessibilità.",
+    "error_message": "Ho problemi a connettermi ai servizi dello stadio. Verifica la tua connessione e riprova."
   },
   "settings": {
     "ticket": "Biglietto Partita",

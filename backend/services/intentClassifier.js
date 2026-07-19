@@ -1,6 +1,11 @@
 import { GoogleGenAI } from '@google/genai';
 import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 dotenv.config();
 const apiKey = process.env.GEMINI_API_KEY;
 const modelName = process.env.GEMINI_MODEL || 'gemini-3-flash';
@@ -43,29 +48,46 @@ export async function classifyIntent(text) {
     };
   }
 
-  try {
-    const response = await ai.models.generateContent({
-      model: modelName,
-      contents: `Analyze the user's message and classify its intent.
+  const modelsToTry = [
+    process.env.GEMINI_MODEL || 'gemini-3-flash',
+    'gemini-2.5-flash',
+    'gemini-1.5-flash'
+  ];
+
+  let lastError = null;
+  for (const model of modelsToTry) {
+    try {
+      const response = await ai.models.generateContent({
+        model,
+        contents: `Analyze the user's message and classify its intent.
 Message: "${text}"
 
 Conform exactly to the following JSON schema. Select the closest matching intent name exactly.`,
-      config: {
-        responseMimeType: "application/json",
-        responseSchema: intentSchema,
-        temperature: 0.1
-      }
-    });
+        config: {
+          responseMimeType: "application/json",
+          responseSchema: intentSchema,
+          temperature: 0.1
+        }
+      });
 
-    const result = JSON.parse(response.text.trim());
-    return {
-      intent: result.intent || 'General Conversation',
-      confidence: typeof result.confidence === 'number' ? result.confidence : 0.9,
-      stadiumId: result.stadiumId || null,
-      queryKeywords: result.queryKeywords || []
-    };
-  } catch (error) {
-    console.error('[IntentClassifier] Error in Gemini Intent Classification API:', error.message);
+      const result = JSON.parse(response.text.trim());
+      return {
+        intent: result.intent || 'General Conversation',
+        confidence: typeof result.confidence === 'number' ? result.confidence : 0.9,
+        stadiumId: result.stadiumId || null,
+        queryKeywords: result.queryKeywords || []
+      };
+    } catch (error) {
+      lastError = error;
+      const msg = error.message || '';
+      if (!msg.includes('not found') && !msg.includes('404') && !msg.includes('supported for generateContent')) {
+        break;
+      }
+      console.warn(`[IntentClassifier] Model ${model} is not supported or not found. Trying next fallback...`);
+    }
+  }
+
+  console.error('[IntentClassifier] Error in Gemini Intent Classification API:', lastError.message);
     
     // Graceful fallback heuristics for offline mode or 404 NOT_FOUND errors
     const lowerText = text.toLowerCase();
@@ -95,7 +117,6 @@ Conform exactly to the following JSON schema. Select the closest matching intent
       stadiumId: lowerText.includes('azteca') ? 'azteca' : (lowerText.includes('metlife') ? 'metlife' : null),
       queryKeywords
     };
-  }
 }
 
 export default classifyIntent;

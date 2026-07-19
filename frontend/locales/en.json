@@ -48,7 +48,8 @@
     "suggest_exit": "Exit safely",
     "suggest_rules": "Stadium rules",
     "suggest_food": "Food wait times",
-    "welcome": "Hi, I'm Aura. I understand your match ticket and location context. Ask me anything about restroom wait times, exit routes, rules, or accessible amenities."
+    "welcome": "Hi, I'm Aura. I understand your match ticket and location context. Ask me anything about restroom wait times, exit routes, rules, or accessible amenities.",
+    "error_message": "I'm having trouble connecting to stadium services. Please verify your connection and try again."
   },
   "settings": {
     "ticket": "Match Session Ticket",

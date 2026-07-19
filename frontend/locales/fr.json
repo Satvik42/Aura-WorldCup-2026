@@ -48,7 +48,8 @@
     "suggest_exit": "Sortir en sécurité",
     "suggest_rules": "Règles du stade",
     "suggest_food": "Attente nourriture",
-    "welcome": "Bonjour, je suis Aura. Je connais votre billet de match et votre position. Demandez-moi des infos sur les toilettes, les sorties de secours ou l'accessibilité."
+    "welcome": "Bonjour, je suis Aura. Je connais votre billet de match et votre position. Demandez-moi des infos sur les toilettes, les sorties de secours ou l'accessibilité.",
+    "error_message": "J'ai des difficultés à me connecter aux services du stade. Veuillez vérifier votre connexion et réessayer."
   },
   "settings": {
     "ticket": "Billet de Match",

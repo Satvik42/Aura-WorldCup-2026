@@ -48,7 +48,8 @@
     "suggest_exit": "Sicher verlassen",
     "suggest_rules": "Stadionregeln",
     "suggest_food": "Essen-Wartezeiten",
-    "welcome": "Hallo, ich bin Aura. Ich kenne dein Ticket und deinen Standort. Frage mich nach Toiletten, Ausgängen, Regeln oder Barrierefreiheit."
+    "welcome": "Hallo, ich bin Aura. Ich kenne dein Ticket und deinen Standort. Frage mich nach Toiletten, Ausgängen, Regeln oder Barrierefreiheit.",
+    "error_message": "Ich habe Verbindungsprobleme zu den Stadiondiensten. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut."
   },
   "settings": {
     "ticket": "Eintrittskarte",

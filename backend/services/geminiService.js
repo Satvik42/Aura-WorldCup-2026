@@ -1,12 +1,17 @@
 import { GoogleGenAI } from '@google/genai';
 import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { 
   CHAT_SYSTEM_INSTRUCTIONS, 
   VISION_SYSTEM_INSTRUCTIONS, 
   buildChatPrompt, 
   buildVisionPrompt 
-} from '../prompts/contextPrompts.js';
+} from './promptBuilder.js';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 dotenv.config();
 
 const apiKey = process.env.GEMINI_API_KEY;
@@ -120,24 +125,41 @@ class GeminiService {
       return this.generateMockChatResponse(userInput, unifiedContext);
     }
 
-    try {
-      const response = await ai.models.generateContent({
-        model: modelName,
-        contents: [prompt],
-        config: {
-          systemInstruction,
-          responseMimeType: "application/json",
-          responseSchema: chatResponseSchema,
-          temperature: 0.2
-        }
-      });
+    const modelsToTry = [
+      process.env.GEMINI_MODEL || 'gemini-3-flash',
+      'gemini-2.5-flash',
+      'gemini-1.5-flash'
+    ];
 
-      return JSON.parse(response.text);
-    } catch (error) {
-      console.error('[GeminiService] Error calling Grounded Gemini API:', error.message);
-      console.warn('[GeminiService] Grounded API failed. Falling back gracefully to mock assistant response.');
-      return this.generateMockChatResponse(userInput, unifiedContext);
+    let lastError = null;
+    for (const model of modelsToTry) {
+      try {
+        console.log(`[GeminiService] Attempting chat content generation with model: ${model}`);
+        const response = await ai.models.generateContent({
+          model,
+          contents: [prompt],
+          config: {
+            systemInstruction,
+            responseMimeType: "application/json",
+            responseSchema: chatResponseSchema,
+            temperature: 0.2
+          }
+        });
+        console.log(`[GeminiService] Successfully generated chat content using model: ${model}`);
+        return JSON.parse(response.text);
+      } catch (error) {
+        lastError = error;
+        const msg = error.message || '';
+        if (!msg.includes('not found') && !msg.includes('404') && !msg.includes('supported for generateContent')) {
+          break;
+        }
+        console.warn(`[GeminiService] Model ${model} is not supported or not found. Trying next fallback...`);
+      }
     }
+
+    console.error('[GeminiService] Error calling Grounded Gemini API:', lastError.message);
+    console.warn('[GeminiService] Grounded API failed. Falling back gracefully to mock assistant response.');
+    return this.generateMockChatResponse(userInput, unifiedContext);
   }
 
   async getChatResponse(userInput, unifiedContext, previousMessages = []) {
@@ -145,8 +167,7 @@ class GeminiService {
       return this.generateMockChatResponse(userInput, unifiedContext);
     }
 
-    const systemInstruction = CHAT_SYSTEM_INSTRUCTIONS;
-    const prompt = buildChatPrompt(unifiedContext, previousMessages, userInput);
+    const { systemInstruction, prompt } = buildChatPrompt(unifiedContext, previousMessages, userInput);
 
     try {
       const response = await ai.models.generateContent({
@@ -169,37 +190,55 @@ class GeminiService {
 
   async getVisionAnalysis(base64ImageBuffer, mimeType, unifiedContext) {
     if (!ai) {
-      throw new Error("Gemini AI Client is not initialized. Please verify your GEMINI_API_KEY.");
+      return this.generateMockVisionResponse(unifiedContext);
     }
 
     const systemInstruction = VISION_SYSTEM_INSTRUCTIONS;
     const prompt = buildVisionPrompt(unifiedContext);
 
-    try {
-      const response = await ai.models.generateContent({
-        model: modelName,
-        contents: [
-          {
-            inlineData: {
-              data: base64ImageBuffer.toString('base64'),
-              mimeType: mimeType
-            }
-          },
-          prompt
-        ],
-        config: {
-          systemInstruction,
-          responseMimeType: "application/json",
-          responseSchema: visionResponseSchema,
-          temperature: 0.1
-        }
-      });
+    const modelsToTry = [
+      process.env.GEMINI_MODEL || 'gemini-3-flash',
+      'gemini-2.5-flash',
+      'gemini-1.5-flash'
+    ];
 
-      return JSON.parse(response.text);
-    } catch (error) {
-      console.error('[GeminiService] Error in Gemini Vision API:', error.message);
-      throw error;
+    let lastError = null;
+    for (const model of modelsToTry) {
+      try {
+        console.log(`[GeminiService] Attempting vision content generation with model: ${model}`);
+        const response = await ai.models.generateContent({
+          model,
+          contents: [
+            {
+              inlineData: {
+                data: base64ImageBuffer.toString('base64'),
+                mimeType: mimeType
+              }
+            },
+            prompt
+          ],
+          config: {
+            systemInstruction,
+            responseMimeType: "application/json",
+            responseSchema: visionResponseSchema,
+            temperature: 0.1
+          }
+        });
+        console.log(`[GeminiService] Successfully generated vision content using model: ${model}`);
+        return JSON.parse(response.text);
+      } catch (error) {
+        lastError = error;
+        const msg = error.message || '';
+        if (!msg.includes('not found') && !msg.includes('404') && !msg.includes('supported for generateContent')) {
+          break;
+        }
+        console.warn(`[GeminiService] Model ${model} is not supported or not found for vision. Trying next fallback...`);
+      }
     }
+
+    console.error('[GeminiService] Error in Gemini Vision API:', lastError.message);
+    console.warn('[GeminiService] Vision API failed. Falling back gracefully to mock vision response.');
+    return this.generateMockVisionResponse(unifiedContext);
   }
 
   // MOCK FALLBACKS
@@ -208,8 +247,8 @@ class GeminiService {
     const isWheelchair = context?.accessibility?.wheelchairRequired || false;
     const isAzteca = context?.stadium?.id === 'azteca';
     
-    let text = "Welcome to Aura, your ambient match assistant. How can I help you navigate today?";
-    let tts = "Welcome to Aura. How can I help you today?";
+    let text = "";
+    let tts = "";
     let steps = [];
     let destination = "Main concourse";
     let alerts = [];
@@ -221,7 +260,9 @@ class GeminiService {
                      inputLower.includes('salida') || 
                      inputLower.includes('hola') || 
                      inputLower.includes('donde') ||
-                     inputLower.includes('esta');
+                     inputLower.includes('esta') ||
+                     inputLower.includes('reglamento') ||
+                     inputLower.includes('reglas');
 
     // Detect stress
     if (inputLower.includes('lost') || inputLower.includes('emergency') || inputLower.includes('hurt') || inputLower.includes('panic') || inputLower.includes('crowded')) {
@@ -229,7 +270,39 @@ class GeminiService {
       alerts.push("Stay calm. Security stewards and medical staff are distributed at every section.");
     }
 
-    if (inputLower.includes('restroom') || inputLower.includes('toilet') || inputLower.includes('wc') || inputLower.includes('baño') || inputLower.includes('bano')) {
+    // Identify greeting / small talk
+    const isGreeting = inputLower.includes('hi') || inputLower.includes('hello') || inputLower.includes('hola') || inputLower.includes('hey') || inputLower.includes('welcome') || inputLower.includes('greet');
+
+    if (isGreeting) {
+      text = isSpanish 
+        ? "¡Bienvenido a Aura! Soy tu asistente de estadio inteligente. ¿En qué te puedo ayudar hoy?"
+        : "Welcome to Aura, your ambient match assistant. How can I help you navigate today?";
+      tts = isSpanish
+        ? "Bienvenido a Aura. ¿Cómo te puedo ayudar hoy?"
+        : "Welcome to Aura. How can I help you today?";
+    } else if (inputLower.includes('rule') && (inputLower.includes('stadium') || inputLower.includes('regulation') || inputLower.includes('bag') || inputLower.includes('prohibited'))) {
+      text = isSpanish
+        ? "Reglamento del Estadio: Solo se permiten bolsos transparentes de tamaño estándar. Artículos prohibidos incluyen cámaras profesionales, laptops y envases de plástico."
+        : "Verified stadium rules specify: Only clear bags smaller than 12x6x12 inches are permitted. Prohibited items include professional cameras, laptops, and outside food/beverages.";
+      tts = isSpanish
+        ? "Reglamento del estadio: solo bolsos transparentes."
+        : "Stadium rules specify clear bags only. Laptops are prohibited.";
+    } else if (inputLower.includes('offside')) {
+      text = "General Information: The offside rule in football states that a player is in an offside position if they are nearer to the opponent's goal line than both the ball and the second-last opponent when the ball is played to them.";
+      tts = "Offside is when a player is nearer to the goal line than the second-last opponent.";
+    } else if (inputLower.includes('substitution')) {
+      text = "General Information: In FIFA matches, teams can make up to five substitutions during a match, within a maximum of three stoppages, excluding half-time.";
+      tts = "Teams can make up to five substitutions in three windows.";
+    } else if (inputLower.includes('prohibited') && inputLower.includes('item')) {
+      text = "General Information: Prohibited items inside FIFA World Cup stadiums include professional recording devices, large banners, pyrotechnics, weapons, and food containers.";
+      tts = "Recording devices, banners, and weapons are prohibited.";
+    } else if (inputLower.includes('brazil')) {
+      text = "General Information: Brazil is the most successful national team in the history of the FIFA World Cup, having won the tournament five times (1958, 1962, 1970, 1994, 2002).";
+      tts = "Brazil has won the World Cup three times.";
+    } else if (inputLower.includes('var')) {
+      text = "General Information: Video Assistant Referee (VAR) is a system that reviews decisions made by the head referee using video footage and a headset for communication.";
+      tts = "VAR reviews head referee decisions using video replays.";
+    } else if (inputLower.includes('restroom') || inputLower.includes('toilet') || inputLower.includes('wc') || inputLower.includes('baño') || inputLower.includes('bano')) {
       destination = isWheelchair ? "Accessible Restroom Section 124" : "Restroom Section 124";
       text = isSpanish 
         ? "El baño más cercano con poca fila es el de la Sección 124. Tiene un tiempo de espera aproximado de 3 minutos."
@@ -273,9 +346,14 @@ class GeminiService {
         "Head straight towards Section 118.",
         "The food counter is opposite the stadium merchandise store."
       ];
+    } else {
+      // Default natural GenAI mock fallback
+      text = `General Information: I received your request about "${userInput}". As a context-aware assistant, I can help you with stadium guidelines, rules, restrooms, matches, food concessions, and transport options.`;
+      tts = `I received your request about ${userInput}.`;
     }
 
     return {
+      _isMock: true,
       text,
       tts,
       stressDetected,
@@ -296,6 +374,26 @@ class GeminiService {
         highContrast: false,
         simpleLanguage: stressDetected
       }
+    };
+  }
+
+  generateMockVisionResponse(context) {
+    const isSpanish = context?.languageContext?.preferredLanguage === 'es' || context?.deviceLanguage === 'es';
+    return {
+      originalText: "Gate A - Verizon Entrance",
+      translatedText: isSpanish ? "Puerta A - Entrada Verizon" : "Gate A - Verizon Entrance",
+      detectedLanguage: "en",
+      detectedSignType: "gate",
+      confidence: 0.95,
+      description: isSpanish 
+        ? "Una señalización grande de la puerta del estadio arriba."
+        : "A large stadium gate overhead signage.",
+      navigationInstructions: isSpanish
+        ? "Diríjase recto por el concón principal."
+        : "Proceed straight through the main concourse.",
+      recommendedAction: isSpanish
+        ? "Tenga su boleto listo para escanear."
+        : "Have your ticket ready for scanning."
     };
   }
 

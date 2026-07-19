@@ -193,8 +193,8 @@ async function testNavigationEndpoint(context) {
 
 async function testVisionEndpoint(context) {
   console.log('[Test] POST /api/vision - Testing Multimodal Signage parsing');
-  // Minimal blank base64 transparent GIF
-  const dummyBase64Image = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  // Minimal blank base64 transparent PNG
+  const dummyBase64Image = "data:image/png;base64,iVBOR0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
   const payload = {
     image: dummyBase64Image,
     context: context

@@ -48,7 +48,8 @@
     "suggest_exit": "Sair com segurança",
     "suggest_rules": "Regras do estádio",
     "suggest_food": "Espera de comida",
-    "welcome": "Olá, sou a Aura. Conheço o seu ingresso e localização. Pergunte-me sobre banheiros, saídas de emergência, regras ou acessibilidade."
+    "welcome": "Olá, sou a Aura. Conheço o seu ingresso e localização. Pergunte-me sobre banheiros, saídas de emergência, regras ou acessibilidade.",
+    "error_message": "Estou com problemas para me conectar aos serviços do estádio. Por favor, verifique sua conexão e tente novamente."
   },
   "settings": {
     "ticket": "Ingresso do Jogo",

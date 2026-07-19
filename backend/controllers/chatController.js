@@ -72,15 +72,56 @@ export async function handleChat(req, res) {
       );
 
       // 5. Gemini 3 Flash Generation
+      const startTime = Date.now();
       const result = await geminiService.getGroundedChatResponse(systemInstruction, prompt, message, context);
+      const durationMs = Date.now() - startTime;
 
-      // 6. Response Confidence & Source Attribution Metadata
+      // 6. Fallback detection
+      const fallbackTriggered = !!result._isMock;
+      delete result._isMock;
+
+      // 7. Response Confidence & Source Attribution Metadata
       result.metadata = {
-        source: routing.shouldQueryFirestore ? "firestore+gemini" : "gemini",
+        source: fallbackTriggered ? "mock-fallback" : (routing.shouldQueryFirestore ? "firestore+gemini" : "gemini"),
         grounded: routing.shouldQueryFirestore && grounded,
         collectionsUsed,
-        confidence: classification.confidence
+        confidence: classification.confidence,
+        fallbackTriggered
       };
+
+      // 8. Structured Chat Trace logging in Development builds
+      if (process.env.NODE_ENV !== 'production') {
+        console.log('\n=================== AURA CHAT TRACE ===================');
+        console.log(`[Trace] 1. Intent detected: ${classification.intent} (${classification.confidence})`);
+        console.log(`[Trace] 2. Firestore queried?: ${routing.shouldQueryFirestore}`);
+        console.log(`[Trace] 3. Collections queried: ${routing.collections.join(', ') || 'None'}`);
+        console.log(`[Trace] 4. Documents retrieved: ${collectionsUsed.join(', ') || 'None'}`);
+        console.log(`[Trace] 5. Gemini prompt generated:\n--- System Instruction ---\n${systemInstruction}\n--- Prompt ---\n${prompt}`);
+        console.log(`[Trace] 6. Gemini response received (in ${durationMs}ms):\n${JSON.stringify(result, null, 2)}`);
+        console.log(`[Trace] 7. Structured Metrics:`);
+        console.log(`         - Intent: ${classification.intent}`);
+        console.log(`         - Firestore Queried: ${routing.shouldQueryFirestore}`);
+        console.log(`         - Collections Used: ${collectionsUsed.join(', ') || 'None'}`);
+        console.log(`         - Gemini Invoked: ${!fallbackTriggered}`);
+        console.log(`         - Gemini Response Time: ${durationMs}ms`);
+        console.log(`         - Fallback Triggered: ${fallbackTriggered}`);
+        console.log(`         - Final Response Source: ${result.metadata.source}`);
+        console.log('========================================================\n');
+
+        result.metadata.trace = {
+          intent: classification.intent,
+          intentConfidence: classification.confidence,
+          firestoreQueried: routing.shouldQueryFirestore,
+          collectionsQueried: routing.collections,
+          collectionsUsed,
+          geminiInvoked: !fallbackTriggered,
+          geminiResponseTimeMs: durationMs,
+          fallbackTriggered,
+          finalResponseSource: result.metadata.source,
+          systemInstruction,
+          prompt
+        };
+      }
 
       return result;
     };

@@ -1,6 +1,34 @@
 import firestoreService from './firestoreService.js';
 
 /**
+ * Helper to wrap a promise in a timeout.
+ * @param {Promise} promise 
+ * @param {number} timeoutMs 
+ * @param {any} defaultValue 
+ * @returns {Promise}
+ */
+function withTimeout(promise, timeoutMs, defaultValue = null) {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      console.warn(`[ContextBuilder] Query timed out after ${timeoutMs}ms. Continuing with fallback/empty data.`);
+      resolve(defaultValue);
+    }, timeoutMs);
+
+    promise.then(
+      (res) => {
+        clearTimeout(timer);
+        resolve(res);
+      },
+      (err) => {
+        clearTimeout(timer);
+        console.error('[ContextBuilder] Query failed:', err.message);
+        resolve(defaultValue);
+      }
+    );
+  });
+}
+
+/**
  * Builds the grounded context by conditionally querying Firestore collections based on routing decisions.
  * @param {object} userContext - The telemetry context sent by the frontend
  * @param {{shouldQueryFirestore: boolean, collections: string[]}} routing - Decision from the Query Router
@@ -29,31 +57,34 @@ export async function buildGroundedContext(userContext, routing, mentionedStadiu
     const fetchPromises = routing.collections.map(async (collection) => {
       try {
         let data = null;
-        switch (collection) {
-          case 'stadiums':
-            data = await firestoreService.getStadium(targetStadiumId);
-            break;
-          case 'matches':
-            const allMatches = await firestoreService.getMatches();
-            data = allMatches.filter(m => m.stadiumId === targetStadiumId);
-            break;
-          case 'weather':
-            data = await firestoreService.getWeather(targetStadiumId);
-            break;
-          case 'alerts':
-            data = await firestoreService.getAlerts(targetStadiumId);
-            break;
-          case 'transport':
-            data = await firestoreService.getTransport(targetStadiumId);
-            break;
-        }
+        
+        const fetchPromise = (async () => {
+          switch (collection) {
+            case 'stadiums':
+              return await firestoreService.getStadium(targetStadiumId);
+            case 'matches':
+              const allMatches = await firestoreService.getMatches();
+              return allMatches.filter(m => m.stadiumId === targetStadiumId);
+            case 'weather':
+              return await firestoreService.getWeather(targetStadiumId);
+            case 'alerts':
+              return await firestoreService.getAlerts(targetStadiumId);
+            case 'transport':
+              return await firestoreService.getTransport(targetStadiumId);
+            default:
+              return null;
+          }
+        })();
+
+        // Enforce a strict 2-second timeout per database query
+        data = await withTimeout(fetchPromise, 2000, null);
 
         if (data !== null && data !== undefined) {
           retrievedData[collection] = data;
           collectionsUsed.push(collection);
         }
       } catch (err) {
-        console.error(`[ContextBuilder] Error retrieving collection "${collection}":`, err.message);
+        console.error(`[ContextBuilder] Exception retrieving collection "${collection}":`, err.message);
       }
     });
 

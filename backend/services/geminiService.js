@@ -115,6 +115,31 @@ const visionResponseSchema = {
 };
 
 class GeminiService {
+  async getGroundedChatResponse(systemInstruction, prompt, userInput = "food", unifiedContext = {}) {
+    if (!ai) {
+      return this.generateMockChatResponse(userInput, unifiedContext);
+    }
+
+    try {
+      const response = await ai.models.generateContent({
+        model: modelName,
+        contents: [prompt],
+        config: {
+          systemInstruction,
+          responseMimeType: "application/json",
+          responseSchema: chatResponseSchema,
+          temperature: 0.2
+        }
+      });
+
+      return JSON.parse(response.text);
+    } catch (error) {
+      console.error('[GeminiService] Error calling Grounded Gemini API:', error.message);
+      console.warn('[GeminiService] Grounded API failed. Falling back gracefully to mock assistant response.');
+      return this.generateMockChatResponse(userInput, unifiedContext);
+    }
+  }
+
   async getChatResponse(userInput, unifiedContext, previousMessages = []) {
     if (!ai) {
       return this.generateMockChatResponse(userInput, unifiedContext);

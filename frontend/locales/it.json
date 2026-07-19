@@ -21,7 +21,14 @@
     "route_plan": "Piano di Percorso",
     "current_location": "GPS (Posizione Attuale)",
     "go_to": "Vai A",
-    "get_route": "Calcola Percorso Ottimizzato"
+    "get_route": "Calcola Percorso Ottimizzato",
+    "opt_restroom": "Bagno più vicino (Poca attesa)",
+    "opt_gate_d": "Porta D (Uscita libera)",
+    "opt_first_aid": "Pronto Soccorso 110",
+    "opt_concession": "Ristoro: Burger Grill 118",
+    "directions_heading": "Indicazioni:",
+    "read_aloud": "Leggi ad alta voce",
+    "read_aloud_preamble": "Ecco le tue indicazioni:"
   },
   "camera": {
     "title": "Traduttore di Cartelli",

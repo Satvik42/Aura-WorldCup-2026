@@ -6,7 +6,7 @@ import geminiService from '../services/geminiService.js';
  * Enforces a strict 15-second timeout limit.
  */
 export async function handleNavigation(req, res) {
-  const { origin, destination, context } = req.body;
+  const { origin, destination, context, preferredLanguage } = req.body;
 
   if (!origin || !destination) {
     return res.status(400).json({ error: "Origin and destination are required for routing." });
@@ -14,6 +14,19 @@ export async function handleNavigation(req, res) {
   if (!context) {
     return res.status(400).json({ error: "Unified context is required for navigation reasoning." });
   }
+
+  // Resolve the language to use for direction steps
+  const lang = preferredLanguage
+    || context?.languageContext?.preferredLanguage
+    || 'en';
+
+  // Human-readable language names for the prompt
+  const langNames = {
+    'en': 'English', 'es': 'Spanish', 'fr': 'French', 'de': 'German',
+    'pt': 'Portuguese', 'ja': 'Japanese', 'ko': 'Korean', 'ar': 'Arabic',
+    'hi': 'Hindi', 'it': 'Italian'
+  };
+  const langName = langNames[lang] || 'English';
 
   let timeoutCleared = false;
 
@@ -33,6 +46,10 @@ Evaluate:
 2. Accessibility needs (step-free access, lifts, ramps) specified in: ${JSON.stringify(context.accessibility)}.
 3. Current stadium alerts: ${JSON.stringify(context.alerts)}.
 
+IMPORTANT LANGUAGE INSTRUCTION: The user's preferred language is "${lang}" (${langName}).
+You MUST generate ALL direction step text, the "text" field, and the "tts" field entirely in ${langName}.
+Do NOT output steps in English unless the preferred language IS English.
+
 Output an optimized set of walking directions.
 `;
 
@@ -46,7 +63,7 @@ Output an optimized set of walking directions.
       destination: result.routingRecommendation?.destination || destination,
       steps: result.routingRecommendation?.steps?.length > 0
         ? result.routingRecommendation.steps
-        : ["Exit current section and follow yellow overhead signage.", "Continue down the main level concourse towards your destination."],
+        : getDefaultSteps(lang),
       accessibleRouteAvailable: result.routingRecommendation?.accessibleRouteAvailable || false,
       alerts: result.alerts || [],
       text: result.text,
@@ -68,4 +85,23 @@ Output an optimized set of walking directions.
     console.error('[navigationController] Error computing route:', error.message);
     return res.status(500).json({ error: "Failed to calculate navigation directions" });
   }
+}
+
+/**
+ * Returns default fallback direction steps in the user's preferred language.
+ */
+function getDefaultSteps(lang) {
+  const fallbacks = {
+    en: ["Exit current section and follow yellow overhead signage.", "Continue down the main level concourse towards your destination."],
+    es: ["Salga de su sección actual y siga la señalización amarilla sobre su cabeza.", "Continúe por el pasillo principal del nivel hacia su destino."],
+    fr: ["Quittez votre section actuelle et suivez la signalisation jaune au-dessus de vous.", "Continuez le long du couloir principal vers votre destination."],
+    de: ["Verlassen Sie Ihren aktuellen Bereich und folgen Sie der gelben Beschilderung über Ihnen.", "Gehen Sie den Hauptkorridor entlang zu Ihrem Ziel."],
+    pt: ["Saia da sua seção atual e siga a sinalização amarela acima.", "Continue pelo corredor principal do nível até o seu destino."],
+    ja: ["現在のセクションを出て、頭上の黄色い案内表示に従ってください。", "メインコンコースを目的地に向かって進んでください。"],
+    ko: ["현재 구역을 나가 머리 위의 노란색 안내 표지판을 따라가세요.", "목적지를 향해 메인 통로를 계속 이동하세요."],
+    ar: ["اخرج من قسمك الحالي واتبع اللافتات الصفراء العلوية.", "تابع السير في الممر الرئيسي نحو وجهتك."],
+    hi: ["अपने वर्तमान सेक्शन से बाहर निकलें और ऊपर लगी पीली साइनेज का अनुसरण करें।", "अपने गंतव्य की ओर मुख्य स्तर के गलियारे से आगे बढ़ें।"],
+    it: ["Esci dalla tua sezione attuale e segui la segnaletica gialla in alto.", "Prosegui lungo il corridoio principale del livello verso la tua destinazione."]
+  };
+  return fallbacks[lang] || fallbacks['en'];
 }

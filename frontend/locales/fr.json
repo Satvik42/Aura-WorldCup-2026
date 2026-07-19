@@ -21,7 +21,14 @@
     "route_plan": "Plan de Route",
     "current_location": "GPS (Position Actuelle)",
     "go_to": "Aller À",
-    "get_route": "Calculer l'Itinéraire Optimisé"
+    "get_route": "Calculer l'Itinéraire Optimisé",
+    "opt_restroom": "Toilettes les plus proches (Faible attente)",
+    "opt_gate_d": "Porte D (Sortie dégagée)",
+    "opt_first_aid": "Poste de Premiers Secours 110",
+    "opt_concession": "Restauration : Burger Grill 118",
+    "directions_heading": "Itinéraire :",
+    "read_aloud": "Lire à voix haute",
+    "read_aloud_preamble": "Voici vos directions :"
   },
   "camera": {
     "title": "Traducteur de Panneaux",

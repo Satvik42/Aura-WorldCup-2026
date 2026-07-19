@@ -21,7 +21,14 @@
     "route_plan": "Route Plan",
     "current_location": "GPS (Current Location)",
     "go_to": "Go To",
-    "get_route": "Get Context-Optimized Route"
+    "get_route": "Get Context-Optimized Route",
+    "opt_restroom": "Nearest restroom (Low wait times)",
+    "opt_gate_d": "Gate D (Clear Exit)",
+    "opt_first_aid": "First Aid Station 110",
+    "opt_concession": "Concession: Burger Grill 118",
+    "directions_heading": "Directions:",
+    "read_aloud": "Read Aloud",
+    "read_aloud_preamble": "Here are your directions:"
   },
   "camera": {
     "title": "Sign Translator Camera",

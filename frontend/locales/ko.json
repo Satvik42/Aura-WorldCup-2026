@@ -21,7 +21,14 @@
     "route_plan": "경로 계획",
     "current_location": "GPS (현재 위치)",
     "go_to": "목적지 선택",
-    "get_route": "최적 경로 탐색"
+    "get_route": "최적 경로 탐색",
+    "opt_restroom": "가장 가까운 화장실 (대기 시간 짧음)",
+    "opt_gate_d": "게이트 D (원활한 출구)",
+    "opt_first_aid": "응급처치소 110",
+    "opt_concession": "매점: 버거 그릴 118",
+    "directions_heading": "길 안내:",
+    "read_aloud": "소리로 읽기",
+    "read_aloud_preamble": "길 안내를 알려드립니다:"
   },
   "camera": {
     "title": "표지판 번역 카메라",

@@ -21,7 +21,14 @@
     "route_plan": "Plano de Rota",
     "current_location": "GPS (Localização Atual)",
     "go_to": "Ir Para",
-    "get_route": "Obter Rota Otimizada"
+    "get_route": "Obter Rota Otimizada",
+    "opt_restroom": "Banheiro mais próximo (Pouca espera)",
+    "opt_gate_d": "Portão D (Saída livre)",
+    "opt_first_aid": "Posto de Primeiros Socorros 110",
+    "opt_concession": "Lanchonete: Burger Grill 118",
+    "directions_heading": "Direções:",
+    "read_aloud": "Ler em voz alta",
+    "read_aloud_preamble": "Aqui estão as suas direções:"
   },
   "camera": {
     "title": "Tradutor de Placas",

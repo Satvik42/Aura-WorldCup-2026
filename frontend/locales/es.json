@@ -21,7 +21,14 @@
     "route_plan": "Plan de Ruta",
     "current_location": "GPS (Ubicación Actual)",
     "go_to": "Ir A",
-    "get_route": "Obtener Ruta Optimizada por Contexto"
+    "get_route": "Obtener Ruta Optimizada por Contexto",
+    "opt_restroom": "Baño más cercano (Poca espera)",
+    "opt_gate_d": "Puerta D (Salida libre)",
+    "opt_first_aid": "Estación de Primeros Auxilios 110",
+    "opt_concession": "Comida: Burger Grill 118",
+    "directions_heading": "Indicaciones:",
+    "read_aloud": "Leer en voz alta",
+    "read_aloud_preamble": "Aquí están sus indicaciones:"
   },
   "camera": {
     "title": "Cámara Traductora de Señales",

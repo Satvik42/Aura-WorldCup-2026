@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aura-v8';
+const CACHE_NAME = 'aura-v9';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -52,6 +52,31 @@ self.addEventListener('fetch', event => {
   // Only cache GET operations. Do NOT attempt to intercept/cache POST api calls (chat, context, vision).
   if (event.request.method !== 'GET') return;
 
+  const url = new URL(event.request.url);
+
+  // Network-first strategy for locale files — ensures translations are always fresh
+  // when the user is online, with cached fallback for offline use.
+  if (url.pathname.includes('/locales/') && url.pathname.endsWith('.json')) {
+    event.respondWith(
+      fetch(event.request)
+        .then(networkResponse => {
+          if (networkResponse && networkResponse.status === 200) {
+            const responseToCache = networkResponse.clone();
+            caches.open(CACHE_NAME).then(cache => {
+              cache.put(event.request, responseToCache);
+            });
+          }
+          return networkResponse;
+        })
+        .catch(() => {
+          // Offline: serve from cache
+          return caches.match(event.request);
+        })
+    );
+    return;
+  }
+
+  // Cache-first strategy for all other static assets
   event.respondWith(
     caches.match(event.request)
       .then(cachedResponse => {

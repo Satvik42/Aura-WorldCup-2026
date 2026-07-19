@@ -21,7 +21,14 @@
     "route_plan": "Routenplanung",
     "current_location": "GPS (Aktueller Standort)",
     "go_to": "Gehe Zu",
-    "get_route": "Optimierte Route berechnen"
+    "get_route": "Optimierte Route berechnen",
+    "opt_restroom": "Nächste Toilette (Geringe Wartezeit)",
+    "opt_gate_d": "Tor D (Freier Ausgang)",
+    "opt_first_aid": "Erste-Hilfe-Station 110",
+    "opt_concession": "Imbiss: Burger Grill 118",
+    "directions_heading": "Wegbeschreibung:",
+    "read_aloud": "Vorlesen",
+    "read_aloud_preamble": "Hier sind Ihre Wegbeschreibungen:"
   },
   "camera": {
     "title": "Schilder-Übersetzer",

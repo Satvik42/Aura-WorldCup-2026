@@ -12,6 +12,7 @@ const API_BASE_URL = 'https://aura-backend-hkzp.onrender.com';
 
 // Global State
 let userContext = null;
+let lastNavRequest = null; // Stores {origin, destination} for re-fetching on language change
 let speechConfig = {
   recognition: null,
   isRecording: false,
@@ -381,59 +382,72 @@ function initDirections() {
     const origin = document.getElementById('nav-origin').value;
     const dest = document.getElementById('nav-destination').value;
 
-    announceToScreenReader(`Calculating optimal path from ${origin} to ${dest}`);
+    // Store the request so we can re-fetch if language changes
+    lastNavRequest = { origin, destination: dest };
 
-    try {
-      const response = await fetch(`${API_BASE_URL}/api/navigation`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          origin,
-          destination: dest,
-          context: userContext
-        })
-      });
-
-      if (!response.ok) throw new Error("Navigation service error");
-
-      const data = await response.json();
-      
-      // Render directions list
-      const container = document.getElementById('route-steps-container');
-      const listEl = document.getElementById('route-steps-list');
-      
-      listEl.innerHTML = '';
-      data.steps.forEach((step, idx) => {
-        const item = document.createElement('li');
-        item.className = 'route-step-item';
-        item.innerHTML = `
-          <div class="route-step-number" aria-hidden="true">${idx + 1}</div>
-          <div class="route-step-text">${step}</div>
-        `;
-        listEl.appendChild(item);
-      });
-
-      container.style.display = 'block';
-      
-      // Speak instructions out loud for accessibility
-      if (data.tts) {
-        speakAudio(data.tts);
-      }
-
-      // Draw SVG Route Line based on Destination choice
-      drawSVGRouteLine(dest);
-
-    } catch (error) {
-      console.error('[Navigation] Error fetching directions:', error.message);
-    }
+    await fetchAndRenderDirections(origin, dest);
   });
 
   btnRead.addEventListener('click', () => {
     const steps = Array.from(document.querySelectorAll('.route-step-text')).map(el => el.textContent);
     if (steps.length > 0) {
-      speakAudio("Here are your directions: " + steps.join(". "));
+      const preamble = localizationService.getTranslation('navigate.read_aloud_preamble') || 'Here are your directions:';
+      speakAudio(preamble + ' ' + steps.join(". "));
     }
   });
+}
+
+/**
+ * Fetches navigation directions from the backend and renders them.
+ * Extracted so it can be called both on button click and on language change.
+ */
+async function fetchAndRenderDirections(origin, dest) {
+  announceToScreenReader(`Calculating optimal path from ${origin} to ${dest}`);
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/navigation`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        origin,
+        destination: dest,
+        context: userContext,
+        preferredLanguage: localizationService.currentLanguage
+      })
+    });
+
+    if (!response.ok) throw new Error("Navigation service error");
+
+    const data = await response.json();
+    
+    // Render directions list
+    const container = document.getElementById('route-steps-container');
+    const listEl = document.getElementById('route-steps-list');
+    
+    listEl.innerHTML = '';
+    data.steps.forEach((step, idx) => {
+      const item = document.createElement('li');
+      item.className = 'route-step-item';
+      item.innerHTML = `
+        <div class="route-step-number" aria-hidden="true">${idx + 1}</div>
+        <div class="route-step-text">${step}</div>
+      `;
+      listEl.appendChild(item);
+    });
+
+    container.style.display = 'block';
+    
+    // Speak instructions out loud for accessibility
+    if (data.tts) {
+      speakAudio(data.tts);
+    }
+
+    // Draw SVG Route Line based on Destination choice
+    drawSVGRouteLine(dest);
+
+  } catch (error) {
+    console.error('[Navigation] Error fetching directions:', error.message);
+  }
 }
 
 function drawSVGRouteLine(destination) {
@@ -790,6 +804,13 @@ function initMultilingualSupport() {
   document.addEventListener('languageChanged', (e) => {
     const newLang = e.detail.language;
     updateSpeechLanguages(newLang);
+
+    // Re-fetch displayed navigation steps in the new language
+    const container = document.getElementById('route-steps-container');
+    if (lastNavRequest && container && container.style.display !== 'none') {
+      console.log(`[i18n] Language changed to ${newLang}, re-fetching navigation steps...`);
+      fetchAndRenderDirections(lastNavRequest.origin, lastNavRequest.destination);
+    }
   });
 }
 

@@ -21,7 +21,14 @@
     "route_plan": "ルート計画",
     "current_location": "GPS (現在地)",
     "go_to": "目的地",
-    "get_route": "最適ルートを表示"
+    "get_route": "最適ルートを表示",
+    "opt_restroom": "最寄りのトイレ（待ち時間短い）",
+    "opt_gate_d": "ゲートD（空いている出口）",
+    "opt_first_aid": "救護室 110",
+    "opt_concession": "売店：バーガーグリル 118",
+    "directions_heading": "道順：",
+    "read_aloud": "読み上げる",
+    "read_aloud_preamble": "道順をご案内します："
   },
   "camera": {
     "title": "看板翻訳カメラ",

@@ -21,7 +21,14 @@
     "route_plan": "تخطيط المسار",
     "current_location": "موقعك الحالي (GPS)",
     "go_to": "الذهاب إلى",
-    "get_route": "الحصول على مسار ذكي"
+    "get_route": "الحصول على مسار ذكي",
+    "opt_restroom": "أقرب دورة مياه (وقت انتظار قليل)",
+    "opt_gate_d": "البوابة D (مخرج واضح)",
+    "opt_first_aid": "محطة الإسعافات الأولية 110",
+    "opt_concession": "مطعم: برجر جريل 118",
+    "directions_heading": "الاتجاهات:",
+    "read_aloud": "اقرأ بصوت عالٍ",
+    "read_aloud_preamble": "إليك الاتجاهات:"
   },
   "camera": {
     "title": "كاميرا ترجمة اللوحات",

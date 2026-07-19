@@ -114,10 +114,10 @@
           <div class="form-group">
             <label class="form-label" for="nav-destination" data-i18n="navigate.go_to">Go To</label>
             <select class="form-select" id="nav-destination">
-              <option value="Restroom">Nearest restroom (Low wait times)</option>
-              <option value="Gate D">Gate D (Clear Exit)</option>
-              <option value="First Aid Station 110">First Aid Station 110</option>
-              <option value="Burger Grill Section 118">Concession: Burger Grill 118</option>
+              <option value="Restroom" data-i18n="navigate.opt_restroom">Nearest restroom (Low wait times)</option>
+              <option value="Gate D" data-i18n="navigate.opt_gate_d">Gate D (Clear Exit)</option>
+              <option value="First Aid Station 110" data-i18n="navigate.opt_first_aid">First Aid Station 110</option>
+              <option value="Burger Grill Section 118" data-i18n="navigate.opt_concession">Concession: Burger Grill 118</option>
             </select>
           </div>
           <button class="btn btn-primary btn-large" type="button" id="btn-get-directions" aria-label="Calculate directions" data-i18n="navigate.get_route">
@@ -164,12 +164,12 @@
 
       <!-- Navigation Step Directions -->
       <div id="route-steps-container" style="display:none;" role="region" aria-label="Route Steps">
-        <h4 style="font-weight:700;">Directions:</h4>
+        <h4 style="font-weight:700;" data-i18n="navigate.directions_heading">Directions:</h4>
         <ul class="route-steps-list" id="route-steps-list">
           <!-- Populated dynamically -->
         </ul>
         <button class="btn btn-secondary btn-large" style="margin-top:12px;" id="btn-read-steps" aria-label="Read route steps out loud">
-          🔊 Read Aloud
+          🔊 <span data-i18n="navigate.read_aloud">Read Aloud</span>
         </button>
       </div>
     </section>

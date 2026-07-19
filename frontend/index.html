@@ -29,7 +29,7 @@
   <!-- Top sticky header bar -->
   <header class="top-header" role="banner">
     <div class="brand">
-      <div class="brand-logo" aria-hidden="true"></div>
+      <img src="assets/icon-192.png" class="brand-logo" alt="Aura Logo" aria-hidden="true">
       <h1 class="brand-name" data-i18n="brand.name">Aura</h1>
     </div>
     <div class="status-badge" id="live-indicator">Matchday Live</div>
@@ -169,7 +169,12 @@
           <!-- Populated dynamically -->
         </ul>
         <button class="btn btn-secondary btn-large" style="margin-top:12px;" id="btn-read-steps" aria-label="Read route steps out loud">
-          🔊 <span data-i18n="navigate.read_aloud">Read Aloud</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 8px;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span data-i18n="navigate.read_aloud" style="vertical-align: middle;">Read Aloud</span>
         </button>
       </div>
     </section>
@@ -189,7 +194,13 @@
           <img id="camera-still" alt="Captured photo preview" style="display:none;" />
           
           <div class="camera-placeholder" id="camera-ready-prompt">
-            <span>📷 Camera Closed</span>
+            <span style="display:flex; align-items:center; gap:8px;">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              Camera Closed
+            </span>
           </div>
 
           <div class="camera-overlay">
@@ -262,14 +273,21 @@
         <div class="chat-input-bar">
           <!-- Voice Button (STT) -->
           <button class="chat-action-btn" id="btn-chat-voice" aria-label="Speech to text voice input">
-            🎤
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+            </svg>
           </button>
           
           <input type="text" class="chat-input" id="chat-text-input" placeholder="Type or ask Aura..." aria-label="Message text entry" data-i18n-placeholder="chat.placeholder" data-i18n-aria="chat.placeholder" />
           
           <!-- Send button -->
           <button class="chat-action-btn send" id="btn-chat-send" aria-label="Send message">
-            ➔
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
           </button>
         </div>
       </div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aura-v9';
+const CACHE_NAME = 'aura-v10';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

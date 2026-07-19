@@ -1,4 +1,4 @@
-# Aura — Ambient Universal Routing Assistant 🏟️
+# Aura — Ambient Universal Routing Assistant 
 
 ### GenAI-Powered Context-Aware Stadium Assistant for FIFA World Cup 2026
 
@@ -8,13 +8,13 @@ Aura is a mobile-first Progressive Web Application (PWA) that serves as a **Cont
 
 ---
 
-## 🎯 Chosen Vertical
+##  Chosen Vertical
 
 **Smart Stadium Operations & Fan Experience** — Aura acts as an ambient, always-on stadium companion that understands each fan's unique context (seat location, language preference, accessibility needs, real-time crowd data) and proactively delivers personalized guidance. The persona is that of a knowledgeable, multilingual stadium concierge powered by Generative AI.
 
 ---
 
-## 🧠 Approach & Logic
+##  Approach & Logic
 
 ### Core Design Principle: AI-First Architecture
 
@@ -46,7 +46,7 @@ Multilingual Delivery → Respond in user's preferred language
 
 ---
 
-## ⚙️ How the Solution Works
+##  How the Solution Works
 
 ### Architecture Overview
 
@@ -122,7 +122,7 @@ Render Web Service (Node.js + Express Backend)
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 ├── frontend/
@@ -153,7 +153,7 @@ Render Web Service (Node.js + Express Backend)
 
 ---
 
-## 🔐 Security
+##  Security
 
 - **API keys** are stored in environment variables (`.env`), never committed to the repository
 - **`.gitignore`** excludes `.env`, `service-account.json`, `node_modules/`, and Firebase credentials
@@ -164,7 +164,7 @@ Render Web Service (Node.js + Express Backend)
 
 ---
 
-## ♿ Accessibility
+##  Accessibility
 
 Aura is designed with WCAG 2.1 AA compliance as a goal:
 
@@ -181,7 +181,7 @@ Aura is designed with WCAG 2.1 AA compliance as a goal:
 
 ---
 
-## 🧪 Testing
+##  Testing
 
 ### Automated Integration Tests
 ```bash
@@ -207,7 +207,7 @@ node scripts/multilingual_tests.js
 
 ---
 
-## 📋 Assumptions
+##  Assumptions
 
 1. **Stadium Context**: The prototype simulates MetLife Stadium (East Rutherford, NJ) as the primary venue for demonstration purposes. Crowd density, gate status, and facility data are pre-seeded in Firestore.
 2. **Gemini Model Availability**: The application uses `gemini-1.5-flash` as the primary model with automatic fallback to ensure availability within free-tier API quotas.
@@ -218,7 +218,7 @@ node scripts/multilingual_tests.js
 
 ---
 
-## 🚀 Deployment
+##  Deployment
 
 ### Prerequisites
 - Node.js 18+
@@ -263,14 +263,8 @@ firebase deploy --only hosting
 
 ---
 
-## 🔗 Live Links
+##  Live Links
 
 - **Frontend (Firebase)**: Hosted on Firebase Hosting
 - **Backend (Render)**: `https://aura-backend.onrender.com`
 - **Repository**: [github.com/Satvik42/Aura-WorldCup-2026](https://github.com/Satvik42/Aura-WorldCup-2026)
-
----
-
-## 📄 License
-
-Built for the Google GenAI Hackathon — FIFA World Cup 2026 Challenge.
